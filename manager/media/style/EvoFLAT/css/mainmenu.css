@@ -11,23 +11,24 @@
 #mainMenu .nav { margin: 0; white-space: nowrap; font-size: 0 }
 #mainMenu .nav > li { position: relative; display: inline-block; font-size: var(--main-menu-font-size); vertical-align: top }
 #mainMenu .nav > li.active > a { color: #fff; background-color: rgba(255, 255, 255, 0.07) }
-#mainMenu .nav > li > a, #mainMenu .nav .label_searchid { border-right: 1px solid rgba(0, 0, 0, 0.08); display: block; position: relative; z-index: 1; padding: 0 1rem; height: 2.8rem; line-height: 2.8rem; text-decoration: none; color: #f4f4f4; transition-duration: 0.15s }
-#mainMenu .nav > li > a:hover, #mainMenu .nav .label_searchid:hover { color: #fff; background-color: rgba(0, 0, 0, 0.07) }
+#mainMenu .nav > li > a, #mainMenu .nav .label_searchid { border-right: 1px solid rgba(0, 0, 0, 0.08); display: block; position: relative; z-index: 1; padding: 0 1rem; height: var(--menu-height); line-height: var(--menu-height); text-decoration: none; color: #f4f4f4; transition-duration: 0.15s }
+#mainMenu .nav > li > a:hover, #mainMenu .nav .label_searchid:hover { color: #fff; background-color: rgba(255, 255, 255, 0.1) }
 /*#mainMenu.show .nav > li.dropdown:hover > a, */
 #mainMenu.show .nav > li.dropdown.hover > a { background-color: #fff; color: #444; }
-.darkness #mainMenu.show .nav > li.dropdown.hover > a { background-color: var(--default-grey); color: #fff; }
-#mainMenu .nav > li > a .icon { display: inline-block; overflow: hidden; width: auto; height: 2.8rem; line-height: 2.8rem; font-size: 2.8em; text-align: center; margin: 0rem 0 0.5rem 0.5rem; vertical-align: top; border-radius: 50%; background: no-repeat 50% 50%; background-size: cover; }
-#mainMenu .nav > li > a .icon.photo { width: 36px; overflow: hidden; border-radius: 100%; margin: 5px; height: 36px;  vertical-align: middle }
-#mainMenu .nav > li > a .icon .fa {margin:-6px 4px 0 0; font-size: 1.4rem; line-height: 2.8rem vertical-align: top }
-#mainMenu .nav > li > a > span {vertical-align: top }
-#mainMenu .nav > li .fa { line-height: 2.8rem; font-size: 1.2rem; vertical-align: middle }
-#mainMenu #nav > li > a > .fa { margin-right: 0.5rem; }
+
+#mainMenu .nav > li > a .icon { display: inline-block; overflow: hidden; width: auto; height: var(--menu-height); line-height: var(--menu-height); font-size: 2.8em; text-align: center; margin: 0rem 0 0.5rem 0.5rem; vertical-align: top; border-radius: 50%; background: no-repeat 50% 50%; background-size: cover; }
+#mainMenu .nav > li > a .icon.photo { width: 36px; overflow: hidden; border-radius: 100%; margin: calc((var(--menu-height) - 36px) / 2) 5px; height: 36px; vertical-align: middle }
+#mainMenu .nav > li > a .icon :is(.fa, .fas, .far, .fab) {margin:-6px 4px 0 0; font-size: 1.4rem; }
+/* only the elements of Evolution: the ones added by plugins keep their own alignment */
+#mainMenu .nav > li > a > :is(.icon, .username, .menu-item-text:not(.mls-code)) { vertical-align: top }
+#mainMenu .nav > li :is(.fa, .fas, .far, .fab) { line-height: var(--menu-height); font-size: 1.2rem; vertical-align: middle }
+#mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab) { margin-right: 0.5rem; }
 #mainMenu #nav #bars { width: 3.5rem; text-align: center }
-#mainMenu #nav #bars .fa { display: inline-block; width: 1.5rem; margin: 0; text-align: center; overflow: hidden; -webkit-transition-duration: 0.15s; transition-duration: 0.15s }
-.sidebar-closed #mainMenu #nav #bars .fa { width: 0.25rem; }
+#mainMenu #nav #bars :is(.fa, .fas, .far, .fab) { display: inline-block; width: 1.5rem; margin: 0; text-align: center; overflow: hidden; -webkit-transition-duration: 0.15s; transition-duration: 0.15s }
+.sidebar-closed #mainMenu #nav #bars :is(.fa, .fas, .far, .fab) { width: 0.25rem; }
 #mainMenu .nav .caret, #mainMenu .nav .divider, .dropdown-toggle::after { display: none }
-#mainMenu .nav > li > ul { display: block; position: absolute; z-index: 0; overflow: auto; top: 100%; left: 0; margin: 0; padding: 0 0 0.25rem; min-width: 15rem; max-height: -webkit-calc(100vh - 2.2rem); max-height: calc(100vh - 2.2rem); font-size: 1em; border: none; border-radius: 0 0 0.25rem 0.25rem; background-color: #fff; box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2); opacity: 0; visibility: hidden; -webkit-transition-duration: 0.1s; transition-duration: 0.1s; }
-.darkness #mainMenu .nav > li > ul {background-color: var(--default-grey);}
+#mainMenu .nav > li > ul { display: block; position: absolute; z-index: 0; overflow: auto; top: 100%; left: 0; margin: 0; padding: 0 0 0.25rem; min-width: 15rem; max-height: -webkit-calc(100vh - 2.2rem); max-height: calc(100vh - var(--menu-height)); font-size: 1em; border: none; border-radius: 0 0 0.25rem 0.25rem; background-color: #fff; box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2); opacity: 0; visibility: hidden; -webkit-transition-duration: 0.1s; transition-duration: 0.1s; }
+
 /*#mainMenu.show .nav > li:hover > a + ul, */
 #mainMenu.show .nav > li.hover > a + ul, #mainMenu.show .nav > li.hover > ul.sub-menu.show { opacity: 1; visibility: visible }
 #mainMenu.show .nav > li > ul.sub-menu { left: 15rem; opacity: 0; visibility: hidden; }
@@ -39,14 +40,14 @@
 #mainMenu .nav > li > ul > li.item-input { padding: 0.375em 0.5em; }
 #mainMenu .nav > li > ul > li > a { line-height: 1rem; font-size: 0.9rem;}
 #mainMenu .nav > li > ul > li > a:first-child, #mainMenu .nav > li > ul > li > span { display: block; position: relative; padding: 0 2rem 0 1rem; line-height: 2.2rem; color: #444; text-decoration: none }
-.darkness #mainMenu .nav > li > ul > li > a:first-child, .darkness #mainMenu .nav > li > ul > li > span {color: #fafafa;}
-#mainMenu .nav > li > ul > li.hover > a:first-child { color: #fff; background-color: var(--main-menu-color); }
+
+#mainMenu .nav > li > ul > li.hover > a:first-child { color: #fff; background-color: var(--menu-hover-color, var(--main-color)); }
 #mainMenu .nav > li > ul > li > span:first-child { padding: 0 1rem; text-align: center; font-size: 0.875em; color: #aaa; }
 #mainMenu .nav > li > ul > li.dropdown-back > span { text-align: left; font-size: inherit; color: inherit }
 #mainMenu .nav > li > ul > li.dropdown-back > span * { pointer-events: none }
 #mainMenu .nav > li > ul > li.dropdown-back > span { text-align: left; font-size: inherit; color: inherit }
 #mainMenu .nav > li > ul > li.dropdown-back > span * { pointer-events: none }
-#mainMenu .nav > li > ul > li .fa { width: 1.3em; margin-right: 0.5em; font-size: .9rem; line-height: .8rem; text-align: center; vertical-align: baseline }
+#mainMenu .nav > li > ul > li :is(.fa, .fas, .far, .fab) { width: 1.3em; margin-right: 0.5em; font-size: .9rem; line-height: .8rem; text-align: center; vertical-align: baseline }
 #mainMenu .nav > li > ul > li.selected a:first-child::before, #main .evo-tab-row .tab.changed::before { content: ''; position: absolute; right: 0.25em; top: 0.25em; width: 0.5em; height: 0.5em; background-color: #ffc107; -webkit-border-radius: 50%; border-radius: 50%; pointer-events: none }
 #mainMenu .nav > li > ul > li.dropdown-toggle > a > .toggle { position: absolute; top: 0; right: 0; height: 100%; width: 2rem; margin: 0; line-height: 2rem; text-align: center; }
 #mainMenu .nav > li > ul > li.disabled > a{ opacity: 0.5; color: #7d2a24; }
@@ -56,14 +57,13 @@
 #mainMenu .nav li.item-group { display: table; width: 100%; border-collapse: separate }
 #mainMenu .nav li.item-group > * { display: table-cell !important; width: 1%; padding: 0 .75rem; border: none !important; border-left: 1px solid rgba(0, 0, 0, 0.05) !important; border-radius: 0 }
 #mainMenu .nav li.item-group > *:first-child { width: 100% }
-#mainMenu .nav li.item-group > *:not(:first-child) .fa { margin-right: 0 }
+#mainMenu .nav li.item-group > *:not(:first-child) :is(.fa, .fas, .far, .fab) { margin-right: 0 }
 #mainMenu .account #msgCounter { display: none; position: absolute; z-index: 1; right: 0.4rem; top: 0.4rem; width: 0.4rem; height: 0.4rem; background-color: #ffc107; font-size: 0; border-radius: 50%;; }
 #mainMenu .account #newMail { display: none }
 /* statusbar */
 #statusbar { position: relative; width: 1rem; height: 2.2rem; line-height: 2.4rem; font-size: 0.875em; white-space: nowrap; float: left; }
-#statusbar .fa { font-size: 0.875rem }
+#statusbar :is(.fa, .fas, .far, .fab) { font-size: 0.875rem; margin-right: 0.375rem; }
 #statusbar #buildText, #statusbar #workText { display: none }
-#statusbar .fa { margin-right: 0.375rem }
 #statusbar .fa-warning { color: #f44336 }
 /* search */
 #mainMenu #searchform { position: relative }
@@ -71,21 +71,21 @@
 #mainMenu #searchform input { position: absolute; z-index: 0; top: -3px; right: 0; min-height: 2.4rem; height: 2.4rem; width: 0; padding: 0 0.5rem; margin: 0.345rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0; background: rgba(0, 0, 0, 0.1); color: #fff; text-align: left; opacity: 0; outline: none; -webkit-transition: opacity 0.2s, width 0.2s; transition: opacity 0.2s, width 0.2s; }
 #mainMenu #searchform input:focus { z-index: 9; width: 15rem; max-width: 15rem; background: rgba(0, 0, 0, 0.75);; text-align: left; border-color: rgba(255, 255, 255, 0.75); opacity: 1 }
 #mainMenu #searchform input:focus + .mask { opacity: 0.7; visibility: visible; }
-#mainMenu #searchform .mask { content: ""; position: absolute; z-index: 5; top: 0; right: -999rem; right: -100vw; left: -999rem; left: -100vw; height: 2.2rem; opacity: 0; visibility: hidden; background-color: rgba(0, 0, 0, 0.65); -webkit-transition-duration: 0.3s; transition-duration: 0.3s; transform: translateZ(0) }
+#mainMenu #searchform .mask { content: ""; position: fixed; z-index: 5; top: 0; right: -999rem; right: -100vw; left: -999rem; left: -100vw; height: 2.2rem; opacity: 0; visibility: hidden; background-color: rgba(0, 0, 0, 0.65); -webkit-transition-duration: 0.3s; transition-duration: 0.3s; transform: translateZ(0) }
 #mainMenu #searchform .fa-search { position: relative; z-index: 1 }
 #mainMenu #searchform .fa-refresh { position: absolute; z-index: 9; display: none; top: 0.6rem; right: 0.8rem; line-height: 1em }
 /* #searchresult */
-#searchresult { position: absolute; z-index: 99; overflow: hidden; top: 2.9rem; right: 0; bottom: 0; width: 0; max-width: 100%; background-color: #fff; border-left: 1px solid rgba(0, 0, 0, 0.1); opacity: 0; visibility: hidden; -webkit-transition: 0.25s ease 0.5s; transition: 0.25s ease 0.5s; -webkit-transition-delay: 0.3s; transition-delay: 0.3s; }
-.darkness #searchresult {background-color: var(--default-grey)}
+#searchresult { position: absolute; z-index: 99; overflow: hidden; top: var(--menu-height); right: 0; bottom: 0; width: 0; max-width: 100%; background-color: #fff; border-left: 1px solid rgba(0, 0, 0, 0.1); opacity: 0; visibility: hidden; -webkit-transition: 0.25s ease 0.5s; transition: 0.25s ease 0.5s; -webkit-transition-delay: 0.3s; transition-delay: 0.3s; }
+
 #searchresult.open { width: 20rem; box-shadow: 0 0 4.5rem rgba(0, 0, 0, 0.15); opacity: 1; visibility: visible; -webkit-transition: 0.5s ease 0.5s; transition: 0.5s ease 0.5s; -webkit-transition-delay: 0s; transition-delay: 0s }
 #searchresult .ajaxSearchResults { width: 20rem; height: 100%; overflow: auto; }
 #searchresult .ajaxSearchResults ul, #searchresult .ajaxSearchResults li { margin: 0; padding: 0; list-style: none }
 #searchresult .ajaxSearchResults b, #searchresult .ajaxSearchResults strong, #searchresult .ajaxSearchResults a { position: relative; z-index: 0; display: block; color: #333; padding: 0.25rem 1rem; margin-top: -1px; border-top: 1px solid rgba(0, 0, 0, 0.03); border-bottom: 1px solid rgba(0, 0, 0, 0.03); box-sizing: border-box }
 #searchresult .ajaxSearchResults b { z-index: 1; background-color: #ddd }
-.darkness #searchresult .ajaxSearchResults b { color:#FFF; background-color: #272c33}
+
 #searchresult .ajaxSearchResults a { padding: 0.25rem 2rem 0.25rem 1rem; text-decoration: none; }
 .darkness #searchresult .ajaxSearchResults a { padding: 0.25rem 2rem 0.25rem 1rem; text-decoration: none; color:#7d8fa0;}
-#searchresult .ajaxSearchResults a:hover { color: #fff; background-color: var(--main-menu-color); }
+#searchresult .ajaxSearchResults a:hover { color: #fff; background-color: var(--menu-hover-color, var(--main-color)); }
 #searchresult .ajaxSearchResults a > i { position: absolute; right: 0; top: 50%; width: 2rem; height: 2rem; margin-top: -1rem; line-height: 2rem; text-align: center; color: #1976d2; }
 #searchresult .ajaxSearchResults a:hover i {color: #fff;}
 #searchresult .ajaxSearchResults a.selected > i { color: #fff }
@@ -100,7 +100,7 @@
 /* NEW */
 #mainMenu {-webkit-box-shadow: none; box-shadow: none; }
 @media (min-width: 841px) {
-  #mainMenu #nav > li > a > .fa {
+  #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab) {
     display: none;
   }
 }
@@ -109,7 +109,8 @@
 .lightness #mainMenu { -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
 .lightness #mainMenu { background-color: #f1f1f1; color: #464646; }
 .lightness #mainMenu .nav > li > a, .lightness #mainMenu .nav .label_searchid { color: #464646 }
-.lightness #mainMenu.show .nav > li.dropdown.hover > a { color: #222; }
+.lightness #mainMenu .nav > li > a:hover, .lightness #mainMenu .nav .label_searchid:hover { background-color: rgba(0, 0, 0, 0.07) }
+.lightness #mainMenu.show .nav > li.dropdown.hover > a { color: #222; background-color: #fff; }
 /*fix lightness logo*/
 body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-image: url("../images/misc/login-logo.png")!important }
 
@@ -118,15 +119,15 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 #mainMenu #nav #site::before { content: ""; display: block; overflow: hidden; position: absolute; left: 4px; top: 0; width: 9rem; height: 100%; background: url("../images/misc/logo-navbar.png") 0 50% no-repeat; background-size: 8rem; }
 .lightness #mainMenu #nav #site::before { content: ""; display: block; overflow: hidden; position: absolute; left: 4px; top: 0; width: 9rem; height: 100%; background: url("../images/misc/login-logo.png") 0 50% no-repeat; background-size: 8rem; }
 #mainMenu #searchform .mask{ display:none; }
-#mainMenu .nav > li > a .icon.photo { width: 30px; overflow: hidden; border-radius: 100%; margin: 5px; height: 30px; }
+#mainMenu .nav > li > a .icon.photo { width: 30px; overflow: hidden; border-radius: 100%; margin: calc((var(--menu-height) - 30px) / 2) 5px; height: 30px; }
 #mainMenu #searchform input:focus { border-radius: 3px; width: 15rem; max-width: 15rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.5); opacity: 1 }
 #mainMenu #searchform input:focus + .mask { opacity: 1; }
 }
-.darkness #mainMenu span.dropdown-item:hover {background-color:#23282e}
+
 	
 
 @media (min-width: 1020px) {
-/*#mainMenu #nav > li > a > .fa { font-size: 1.2rem }*/
+/*#mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab) { font-size: 1.2rem }*/
 }
 @media (max-width: 1020px) {
 #mainMenu .nav > li > a, #mainMenu .nav > li > ul > li > a, #mainMenu .nav > li > ul > li > span, #mainMenu .nav .label_searchid { padding: 0 0.75rem; }
@@ -138,8 +139,8 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 #mainMenu .nav > li > a { font-size: 0; }
 #mainMenu .nav > li > a, #mainMenu .nav .label_searchid { padding: 0 0.5rem; }
 #mainMenu .nav > li > a > .username { font-size: .75rem; }
-#mainMenu #nav > li > a > .fa { display: inline-block; }
-#mainMenu .nav > li > a > .fa { display: inline-block; width: 1.3em; margin-right: 0 !important; text-align: center; }
+#mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab) { display: inline-block; }
+#mainMenu .nav > li > a > :is(.fa, .fas, .far, .fab) { display: inline-block; width: 1.3em; margin-right: 0 !important; text-align: center; }
 #mainMenu .nav > li > ul { left: 0 !important; width: 100%; }
 #mainMenu .nav > li > ul.sub-menu { transform: translate3d(-100%, 0, 0) }
 #mainMenu.show .nav > li.active > ul.selected, #mainMenu.show .nav > li.hover > ul.selected + ul.sub-menu { opacity: 1; visibility: visible; }
@@ -168,8 +169,13 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 .navbar-left #mainMenu .nav > li > a { height: auto; }
 .navbar-left #mainMenu #nav > li > a, .navbar-left #mainMenu #settings > li > a { padding: 0; }
 .navbar-left #mainMenu #settings > li > a { padding: .5rem 0 }
-.navbar-left #mainMenu #nav > li > a > .fa { display: inline-block; }
-.navbar-left #mainMenu #nav > li > a > .fa, .navbar-left #mainMenu #searchform .fa, .navbar-left #mainMenu #preview .fa, .navbar-left #mainMenu #nav > li > .fa, .navbar-left #mainMenu #nav > li > a > .fa, .navbar-left #mainMenu #system > a > .fa { font-size: 0.875rem; }
+.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab) { display: inline-block; }
+.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #searchform :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #preview :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #nav > li > :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #system > a > :is(.fa, .fas, .far, .fab) { font-size: 0.875rem; }
 .navbar-left #mainMenu .nav > li > ul, .navbar-left #mainMenu #settings.nav > li > ul { left: 3rem; top: 0; right: auto; bottom: 0; max-height: 100%; min-width: 20rem; padding: 0; border-radius: 0; }
 .navbar-left #mainMenu #settings.nav > li > ul { max-height: none; }
 .navbar-left #mainMenu #settings.nav > #account, .navbar-left #mainMenu #settings.nav > #system, .navbar-left #mainMenu #settings.nav > #fullscreen { position: absolute; width: 3rem; }
@@ -192,9 +198,9 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 .navbar-left.lightness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.15); box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.15); }
 .navbar-left.lightness #mainMenu .nav > li { /*border-bottom-color: rgba(0,0,0,0.05);*/ }
 .navbar-left.light .treeframebody { background-color: #f3f3f3; }
-.navbar-left.darkness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); background-color: #17191e; }
+.navbar-left.darkness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); background-color: var(--darkness-main-menu-color, #17191e); }
 .navbar-left.darkness #mainMenu .nav > li > a, .navbar-left.darkness #mainMenu .nav .label_searchid { color: #dcd9e3; }
-.navbar-left.darkness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); background-color: #17191e; }
+.navbar-left.darkness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); background-color: var(--darkness-main-menu-color, #17191e); }
 .navbar-left.light #mainMenu #nav #site a::before, .navbar-left.darkness #mainMenu #nav #site a::before, .navbar-left.darkness #mainMenu #nav #site a::before { background-image: url("../images/misc/logo-navbar-left-white.png"); }
 
 .navbar-left.lightness #mainMenu #settings { border-top: 1px solid rgba(0, 0, 0, 0.1); }
@@ -205,10 +211,40 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 .navbar-left #mainMenu, .navbar-left #mainMenu #nav.nav > #bars, .navbar-left #mainMenu #settings.nav > #account, .navbar-left #mainMenu #settings.nav > #system { width: 5rem; }
 .navbar-left #mainMenu #nav #site::before { display: none; }
 .navbar-left #mainMenu #nav #site a { margin-left: 0; }
-.navbar-left #mainMenu #nav > li > a > .fa, .navbar-left #mainMenu #searchform .fa, .navbar-left #mainMenu #preview .fa, .navbar-left #mainMenu #nav > li > .fa, .navbar-left #mainMenu #nav > li > a > .fa, .navbar-left #mainMenu #system > a > .fa { font-size: 1.125rem; }
+.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #searchform :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #preview :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #nav > li > :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
+.navbar-left #mainMenu #system > a > :is(.fa, .fas, .far, .fab) { font-size: 1.125rem; }
 .navbar-left #mainMenu .menu-item-text, .navbar-left #mainMenu .username { display: block; font-size: 0.6875rem; line-height: 1em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 0.3125rem .5rem; }
 .navbar-left #mainMenu #nav #site a .menu-item-text { padding-top: .5rem; padding-bottom: 0; }
 .navbar-left #mainMenu #settings.nav > #system { bottom: 5rem; }
 .navbar-left #mainMenu .nav > li > ul, .navbar-left #mainMenu #settings.nav > li > ul { left: 5rem; }
 .navbar-left #mainMenu .nav > li > .sub-menu { margin-left: 5rem; }
 }
+
+/* dark dropdowns: dark (tree and menus) and darkness (whole manager) */
+:is(.dark, .darkness) #mainMenu.show .nav > li.dropdown.hover > a { background-color: var(--darkness-dropdown); color: #fff; }
+:is(.dark, .darkness) #mainMenu .nav > li > ul { background-color: var(--darkness-dropdown); color: var(--darkness-dropdown-txt); box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4); }
+:is(.dark, .darkness) #mainMenu .nav > li > ul > li { border-bottom-color: rgba(255, 255, 255, 0.04); }
+:is(.dark, .darkness) #mainMenu .nav > li > ul > li > a:first-child, :is(.dark, .darkness) #mainMenu .nav > li > ul > li > span { color: var(--darkness-dropdown-txt); }
+:is(.dark, .darkness) #mainMenu .nav > li > ul > li.hover > a:first-child { color: #fff; }
+:is(.dark, .darkness) #mainMenu .nav > li > ul > li.disabled > a { opacity: 1; color: #e0746b; }
+:is(.dark, .darkness) #mainMenu .nav > li > ul > li.item-input input { background-color: var(--darkness-grey); border-color: #48505c; color: #e6e6e6; }
+:is(.dark, .darkness) #mainMenu .nav li.item-group > * { background-color: transparent; }
+:is(.dark, .darkness) #searchresult { background-color: var(--darkness-grey); border-left-color: rgba(255, 255, 255, 0.06); }
+:is(.dark, .darkness) #searchresult .ajaxSearchResults :is(a, b, strong) { color: var(--darkness-dropdown-txt); border-color: rgba(255, 255, 255, 0.04); }
+:is(.dark, .darkness) #searchresult .ajaxSearchResults b { background-color: var(--darkness-dropdown); color: #fff; }
+:is(.dark, .darkness) #searchresult .ajaxSearchResults a:hover { background-color: var(--default-grey); }
+.darkness #mainMenu { background-color: var(--darkness-main-menu-color, var(--main-menu-color)); }
+/* menu on the left: search, preview and theme mode one under the other */
+.navbar-left #mainMenu #settings > li#searchform, .navbar-left #mainMenu #settings > li#preview, .navbar-left #mainMenu #settings > li#theme_mode, .navbar-left #mainMenu #settings > li#langswitch { float: none; clear: both; width: 100%; }
+.navbar-left #mainMenu #settings > li#preview > a, .navbar-left #mainMenu #settings > li#theme_mode > a, .navbar-left #mainMenu #settings > li#langswitch > a { display: block; float: none; width: 100%; text-align: center; }
+.navbar-left #mainMenu #settings > li#searchform label { display: block; width: 100%; text-align: center; }
+.navbar-left #mainMenu #settings > li#theme_mode > a > :is(.fa, .fas, .far, .fab) { font-size: 1.125rem; }
+.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode) :is(.fa, .fas, .far, .fab) { margin-left: 0; margin-right: 0; }
+.navbar-left #mainMenu #nav > li { float: none; width: 100%; }
+.navbar-left #mainMenu #nav > li > a { display: block; float: none; width: 100%; }
+.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > a, .navbar-left #mainMenu #settings > li#searchform label { height: 2.5rem; line-height: 2.5rem; padding: 0; }
+.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > :is(a, form) :is(.fa, .fas, .far, .fab) { line-height: 2.5rem; }

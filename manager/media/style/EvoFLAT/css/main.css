@@ -25,13 +25,13 @@ a.hometblink:hover { text-decoration: underline; color: Gray; }*/
 .sortabletable { width: 100%; border-collapse: collapse; }
 .sortabletable thead tr { color: #333; font-weight: 500; white-space: nowrap; background-color: #d2d2d2; text-align: left; }
 .sortabletable tr { background: #fff; }
-.darkness .sortabletable tr { background: #383f48; }
+.darkness .sortabletable tr { background: var(--default-grey); }
 .sortabletable tr.even { background: #f7f7f7; }
 .sortabletable tbody tr:hover { background: #e9f0f3; }
-.darkness .sortabletable tbody tr:hover { background: #383f48; }
+.darkness .sortabletable tbody tr:hover { background: var(--default-grey); }
 .sortabletable td, .sortabletable th { padding: 5px !important; border: 1px solid #ccc; }
 .sortabletable th { text-align: left; cursor: pointer; color: #333; }
-.darkness .sortabletable th { text-align: left; cursor: pointer; background-color: #202329; color: #fafafa; }
+.darkness .sortabletable th { text-align: left; cursor: pointer; background-color: var(--darkness-grey); color: #fafafa; }
 .sortabletable th a { text-decoration: none; color: #333; }
 .darkness .sortabletable th a { text-decoration: none; color: #FFF; }
 .sortabletable th:active { background: #ccc; padding: 3px 4px 1px 6px; }
@@ -87,7 +87,7 @@ fieldset.legacy h2 { width: 100%; background: #f5f5f5; margin: -10px -10px 1rem 
 /* Custom */
 /* normalize some td paddings */
 #displayparams table { background: #fff; }
-.darkness #displayparams table { background: #383f48; }
+.darkness #displayparams table { background: var(--default-grey); }
 #displayparams table tbody td { border-bottom: 1px dotted #d3d3d3; }
 .permissiongroups { margin: 0; }
 .permissiongroups ul { clear: both; margin: 0; padding: 0.5rem 0; }
@@ -109,6 +109,11 @@ code { font-size: inherit; font-family: Consolas, 'Courier New', 'Courier', mono
 table th { font-weight: 500; }
 .table--edit th { width: 200px; color: #555; font-size: inherit; }
 .table--edit input[type="text"], .table--edit input[type="password"], .table--edit input[type="number"], .table--edit textarea, .table--edit select, .settings input[type="text"], .settings input[type="password"], .settings input[type="number"], .settings textarea, .settings select { width: 300px; }
+/* stacked table cells on small screens */
+@media (max-width: 567px) {
+#documentPane #tabGeneral > table > tbody > tr > td, #documentPane #tabGeneral .tmplvars > table > tbody > tr > td, #documentPane #tabSettings > table > tbody > tr > td, #settingsPane > .tab-page > table > tbody > tr > td, #settingsPane > .tab-page > table > tbody > tr > th {display: block !important;width: 100% !important;}
+#settingsPane > .tab-page > table > tbody > tr > th {border-bottom-width: 0;}
+}
 /*
  * MODxRE2 styles
  * css above is original MODxRE
@@ -119,23 +124,26 @@ table th { font-weight: 500; }
 /* Required for Bootstrap3 Collapse */
 .panel-title > a { font-size: 1.1em; color: #657587; display: block; padding: 3px 0; }
 .panel-title > a:hover { text-decoration: none; color: #1377c5; background: rgba(255, 255, 255, 0.27); }
-.panel-title > a.accordion-toggle::before { font-style: normal; font-variant: normal; text-rendering: auto; }
-.panel-title > a.accordion-toggle::before { font-family: "Font Awesome 5 Free"; content: "\f107"; font-weight: 900;}
-.panel-title > a.accordion-toggle.collapsed::before { font-family: "Font Awesome 5 Free"; content: "\f105"; font-weight: 600;/* fa-angle-right */ }
+.panel-title > a::before { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 600; content: "\f107"; /* fa-angle-down */ }
+.panel-title > a.collapsed::before { content: "\f105"; /* fa-angle-right */ }
 /* category icons in manage elements */
-#site_templates, #site_tmplvars, #site_htmlsnippets, #site_snippets, #site_plugins { padding-left: 0; }
-#site_templates li, #site_tmplvars li, #site_htmlsnippets li, #site_snippets li, #site_modules li, #site_plugins li, #categories_list li { list-style: none; margin-left: -21px; }
-#site_templates li strong:before, #site_tmplvars li strong:before, #site_htmlsnippets li strong:before, #site_snippets li strong:before, #site_modules li strong:before, #site_plugins li strong:before, #categories_list li strong:before { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 600; color: #5b6f7a; padding: 0 5px 0 5px; content: '\f105'; }
+a.man_el_name:before { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: normal; font-size: 0.875rem; color: #5b6f7a; }
+a.man_el_name.site_templates:before { content: '\f1ea'; }
+a.man_el_name.site_tmplvars:before { content: '\f022'; }
+a.man_el_name.site_htmlsnippets:before { content: '\f009'; }
+a.man_el_name.site_snippets:before { content: '\f121'; }
+a.man_el_name.site_plugins:before { content: '\f1e6'; }
+a.man_el_name.site_modules:before { content: '\f1b3'; }
+a.man_el_name.site_htmlsnippets:before,
+a.man_el_name.site_snippets:before,
+a.man_el_name.site_plugins:before,
+a.man_el_name.site_modules:before { font-weight: 900; }
+a.man_el_name.has_icon:before { display: none; }
+a.man_el_name > i { font-size: 0.875rem; color: #5b6f7a; }
+#site_templates, #site_tmplvars, #site_htmlsnippets, #site_snippets, #site_plugins, #site_modules { padding-left: 0; }
+#site_templates li, #site_tmplvars li, #site_htmlsnippets li, #site_snippets li, #site_modules li, #site_plugins li { list-style: none; margin-left: -21px; }
+#site_templates li strong:before, #site_tmplvars li strong:before, #site_htmlsnippets li strong:before, #site_snippets li strong:before, #site_modules li strong:before, #site_plugins li strong:before { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 600; color: #5b6f7a; padding: 0 5px 0 5px; content: '\f105'; }
 .tab-pane ul li ul li strong:before { content: ''; }
-/* elements icons in manage elements */
-a.man_el_name:before { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: normal; font-size: 0.675rem; color: #5b6f7a; }
-a.man_el_name.site_templates:before { content: '\f1ea'; font-weight: 600;}
-a.man_el_name.site_tmplvars:before { content: '\f022'; font-weight: 600;}
-a.man_el_name.site_htmlsnippets:before { content: '\f009'; font-weight: 600;}
-a.man_el_name.site_snippets:before { content: '\f121'; font-weight: 600;}
-a.man_el_name.site_plugins:before { content: '\f1e6'; font-weight: 600;}
-a.man_el_name.site_modules:before { content: '\f085'; font-weight: 600;}
-div#tabCategory.tab-page ul li ul li { padding-top: 7px; padding-bottom: 7px; }
 /*Fake tables for providing dynamic amount of cells per row*/
 .rTable { display: table; width: 100%; padding: 0; }
 .rTableRow { display: table-row; padding: 0; }
@@ -145,7 +153,7 @@ div#tabCategory.tab-page ul li ul li { padding-top: 7px; padding-bottom: 7px; }
 .lockCell, .mainCell, .btnCell, .rTableHead { display: table-cell; padding: 0; }
 .lockCell { width: 2.5em; padding-left: 10px; }
 .mainCell { width: auto; }
-.btnCell { width: 6em; text-align: right; padding-right: 1rem; }
+.btnCell { width: 8em; text-align: right; padding-right: 1rem; }
 .mainCell > span { display: block }
 /* Manage elements general styles */
 a.man_el_name { display: block; padding: .1em 0 .1em 1.25rem; }
@@ -165,9 +173,10 @@ ul.resourceTable .category_name { float: none; display: block; clear: both; marg
 ul.elements_buttonbar { list-style: none; margin: 0; padding: 0; display: table; table-layout: fixed; }
 ul.elements_buttonbar li { display: table-cell; padding: 0 !important; width: 2em; }
 ul.elements_buttonbar li a { display: block; width: 2em; padding: 4px 2px 2px 2px; margin: 1px; min-width: 22px; }
+#modulesList ul.elements_buttonbar { margin-left: auto; }
 ul.elements_buttonbar .fa { font-size: 0.875rem; padding: 1px 1px 0; }
 /* Checkbox "Icons" */
-.noicons.tab-page ul li ul li a:before, .noicons .elements_description a:before { display: none !important; }
+.noicons.tab-page ul li ul li a:before, .noicons .elements_description a:before, .noicons .elements_description a > i { display: none !important; }
 /* View-dependent styles */
 /* List-view */
 .resourceTable.list li { }
@@ -191,7 +200,7 @@ ul.elements_buttonbar .fa { font-size: 0.875rem; padding: 1px 1px 0; }
 #tabChildren .grid tr > td:nth-child(6) a { padding: 0 .2em; font-size: 0.9rem; color: #444; }
 /* element-edit-message */
 .msg-container { padding-bottom: 10px; border-bottom: 1px solid #ededed; margin-bottom: 1rem; color: #777; }
-.darkness .msg-container { padding-bottom: 10px; border-bottom: 1px solid #383f48; margin-bottom: 1rem; color: #fafafa; }
+.darkness .msg-container { padding-bottom: 10px; border-bottom: 1px solid var(--default-grey); margin-bottom: 1rem; color: #fafafa; }
 .btn-small { padding: 2px 4px !important; font-size: 11px !important; }
 .relative { position: relative; }
 .modx-alert { display: block; margin: 60px 10px 10px 10px; padding: 1em; }

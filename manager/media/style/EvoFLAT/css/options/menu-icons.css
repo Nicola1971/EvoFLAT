@@ -1,0 +1,8 @@
+/* option: icons in the main menu. With the menu on the left they are always visible */
+@media (min-width: 841px) {
+body:not(.navbar-left) #mainMenu #nav > li:not(#bars) > a > :is(.fa, .fas, .far, .fab) { display: inline-block; width: auto; margin: 0 0.45rem 0 0; font-size: 1.1em; line-height: var(--menu-height); vertical-align: top; opacity: 0.85; }
+body:not(.navbar-left) #mainMenu #nav > li > a { white-space: nowrap; }
+}
+@media (min-width: 841px) and (max-width: 1100px) {
+body:not(.navbar-left) #mainMenu #nav > li > a { padding: 0 0.6rem; }
+}

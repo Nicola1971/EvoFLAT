@@ -6,6 +6,8 @@
 .tab-row .tab.selected { z-index: 2; border-color: #ddd; background-color: #fff; color: #444; font-weight: 700 }
 
 div.dynamic-tab-pane-control .tab-row .tab, .tab-pane > .tab-page > .tab { position: relative; display: inline-block; margin: 0.266rem 0 0 0; padding: 0 0.875rem; line-height: 2.3rem; height: 2.3rem; text-transform: uppercase; border: 0px solid rgba(0, 0, 0, 0); cursor: pointer; -webkit-user-select: none; user-select: none; }
+/* same weight in every state: a different one changes the width and moves the other tabs */
+div.dynamic-tab-pane-control .tab-row .tab, div.dynamic-tab-pane-control .tab-row .tab.hover, div.dynamic-tab-pane-control .tab-row .tab.selected { font-weight: 500; }
 div.dynamic-tab-pane-control .tab-row .tab{line-height: 2.2rem; height: 2.2rem; background-color: transparent; border-color: #ddd; transition: all .2s ease-in;margin-right:1px;}
 div.dynamic-tab-pane-control .tab-row .tab.selected span {color: var(--selected-tabs-txt-color);}
 .darkness div.dynamic-tab-pane-control .tab-row .tab.selected span {color: var(--darkness-selected-tabs-txt-color);}
@@ -25,7 +27,7 @@ div.dynamic-tab-pane-control .tab-row .tab:after {
 	border-top-color: transparent;
 	transition: all .2s ease-in;
 }
-div.dynamic-tab-pane-control .tab-row .tab.hover { border-radius:3px 3px 0 0; z-index: 2; background-color: #f1f1f1; border-color: #ddd;color: var(--selected-tabs-color); font-weight: 300;}
+div.dynamic-tab-pane-control .tab-row .tab.hover { border-radius:3px 3px 0 0; z-index: 2; background-color: #f1f1f1; border-color: #ddd;color: var(--selected-tabs-color);}
 div.dynamic-tab-pane-control .tab-row .tab.hover:after {
 	position: absolute;
    z-index: 10499; 
@@ -41,7 +43,7 @@ div.dynamic-tab-pane-control .tab-row .tab.hover:after {
 	border-top-color: #f1f1f1;
 	transition: all .2s ease-in;
 }
-div.dynamic-tab-pane-control .tab-row .tab.selected { z-index: 2; border-color: #ddd; border-top-color: var(--selected-tabs-color); background-color: var(--selected-tabs-color); color: #fff; font-weight: 300; border-radius:3px 3px 0 0;}
+div.dynamic-tab-pane-control .tab-row .tab.selected { z-index: 2; border-color: #ddd; border-top-color: var(--selected-tabs-color); background-color: var(--selected-tabs-color); color: #fff; border-radius:3px 3px 0 0;}
 div.dynamic-tab-pane-control .tab-row .tab.selected:after {
 	position: absolute;
     z-index: 10499; 
@@ -194,7 +196,7 @@ html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected {border-t
 .darkness .tab-page, .darkness .sectionBody .tab-page, .darkness .tab-row .tab.selected, .darkness .tab-row .tab.selected:before { background-color: var(--darkness-grey); }
 .darkness div.dynamic-tab-pane-control .tab-row .tab{color:#dedede; }
 .darkness div.dynamic-tab-pane-control .tab-row .tab.selected { z-index: 2; background-color: var(--selected-tabs-color);}
-.darkness div.dynamic-tab-pane-control .tab-row .tab.hover { z-index: 2; background-color: #687b8e; color: #1d2123; font-weight: 300;}
+.darkness div.dynamic-tab-pane-control .tab-row .tab.hover { z-index: 2; background-color: #687b8e; color: #1d2123;}
 .darkness div.dynamic-tab-pane-control .tab-row .tab.hover:after {border-top-color: #687b8e;}
 .darkness .tab-row::after, .darkness .tab-row-container::after { background-color: #1a1d1f }
 

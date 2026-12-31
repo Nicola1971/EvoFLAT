@@ -1,0 +1,9 @@
+/* option: soft rounded tabs */
+html body div.dynamic-tab-pane-control .tab-row .tab::after, html body div.dynamic-tab-pane-control .tab-row .tab.hover::after, html body div.dynamic-tab-pane-control .tab-row .tab.selected::after, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover::after { display: none; }
+html body div.dynamic-tab-pane-control .tab-row .tab { height: 1.9rem; line-height: 1.9rem; margin-top: 0.3rem; margin-right: 0.25rem; border-radius: calc(var(--radius) * 1.5); }
+html body div.dynamic-tab-pane-control .tab-row .tab.selected, html body div.dynamic-tab-pane-control .tab-row .tab.selected.hover { background-color: color-mix(in srgb, var(--selected-tabs-color) 14%, #fff); color: var(--selected-tabs-color); border-radius: calc(var(--radius) * 1.5); }
+html body div.dynamic-tab-pane-control .tab-row .tab.selected span { color: var(--selected-tabs-color); }
+html body div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(128, 128, 128, 0.1); border-radius: calc(var(--radius) * 1.5); }
+html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover { background-color: color-mix(in srgb, var(--darkness-selected-tabs-color) 38%, var(--darkness-grey)); color: #fff; }
+html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected span { color: #fff; }
+html body.darkness div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(255, 255, 255, 0.06); color: #fff; }

@@ -1,0 +1,212 @@
+/*
+ * EvoFLAT icon pack: Bootstrap Icons 1.13.2 - MIT License - https://icons.getbootstrap.com
+ * It redraws the Font Awesome classes used by the manager. Classes not listed here stay Font Awesome.
+ */
+@font-face { font-family: 'EvoFLAT Icons'; src: url('bootstrap.woff2?v=2.0.0') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+:is(.fa, .fas, .far, .fab):is(.fa-plus, .fa-lock, .fa-unlock, .fa-unlock-alt, .fa-refresh, .fa-pencil-square-o, .fa-edit, .fa-pencil, .fa-info, .fa-info-circle, .fa-question-circle, .fa-file-o, .fa-file, .fa-file-text, .fa-file-text-o, .fa-file-code-o, .fa-file-word-o, .fa-file-pdf-o, .fa-file-excel-o, .fa-file-image-o, .fa-file-archive-o, .fa-files-o, .fa-clone, .fa-copy, .fa-angle-right, .fa-angle-left, .fa-angle-down, .fa-angle-up, .fa-chevron-right, .fa-chevron-left, .fa-chevron-down, .fa-chevron-up, .fa-adjust, .fa-code, .fa-list-alt, .fa-list, .fa-bars, .fa-navicon, .fa-reorder, .fa-link, .fa-chain, .fa-chain-broken, .fa-unlink, .fa-th-large, .fa-th, .fa-table, .fa-trash, .fa-trash-o, .fa-eye, .fa-eye-slash, .fa-times, .fa-close, .fa-remove, .fa-times-circle, .fa-times-circle-o, .fa-minus, .fa-minus-circle, .fa-exclamation-triangle, .fa-warning, .fa-exclamation-circle, .fa-user, .fa-user-o, .fa-user-plus, .fa-users, .fa-group, .fa-user-circle, .fa-user-circle-o, .fa-user-secret, .fa-male, .fa-plug, .fa-newspaper-o, .fa-folder, .fa-folder-o, .fa-folder-open, .fa-folder-open-o, .fa-sort, .fa-sort-numeric-asc, .fa-sort-alpha-asc, .fa-check, .fa-check-circle, .fa-check-circle-o, .fa-check-square, .fa-check-square-o, .fa-square-o, .fa-search, .fa-paint-brush, .fa-cog, .fa-gear, .fa-cogs, .fa-gears, .fa-sliders, .fa-wrench, .fa-arrows, .fa-undo, .fa-repeat, .fa-reply, .fa-sitemap, .fa-plus-circle, .fa-envelope, .fa-envelope-o, .fa-download, .fa-upload, .fa-cloud-download, .fa-cloud-upload, .fa-cubes, .fa-cube, .fa-archive, .fa-sign-out, .fa-sign-in, .fa-recycle, .fa-floppy-o, .fa-save, .fa-database, .fa-hdd-o, .fa-server, .fa-calendar, .fa-calendar-o, .fa-calendar-times-o, .fa-clock-o, .fa-history, .fa-hourglass, .fa-play, .fa-stop, .fa-pause, .fa-forward, .fa-legal, .fa-home, .fa-external-link, .fa-camera, .fa-image, .fa-picture-o, .fa-universal-access, .fa-font, .fa-i-cursor, .fa-circle, .fa-circle-o, .fa-arrow-left, .fa-arrow-right, .fa-arrow-up, .fa-arrow-down, .fa-arrow-circle-up, .fa-arrow-circle-down, .fa-arrow-circle-o-up, .fa-arrow-circle-o-down, .fa-caret-square-o-left, .fa-window-maximize, .fa-expand, .fa-compress, .fa-tachometer, .fa-dashboard, .fa-spinner, .fa-object-group, .fa-desktop, .fa-ban, .fa-tasks, .fa-star, .fa-star-o, .fa-heart, .fa-tag, .fa-tags, .fa-globe, .fa-book, .fa-comment, .fa-comments, .fa-github, .fa-telegram, .fa-rss, .fa-key, .fa-shield, .fa-bell, .fa-bolt, .fa-magic, .fa-print, .fa-filter, .fa-bar-chart, .fa-line-chart, .fa-pie-chart, .fa-lightbulb-o, .fa-map-marker, .fa-phone, .fa-shopping-cart, .fa-css3, .fa-html5, .fa-inbox, .fa-eraser, .fa-paper-plane, .fa-exchange, .fa-random, .fa-credit-card, .fa-money, .fa-truck, .fa-gift, .fa-bullhorn, .fa-language, .fa-video-camera, .fa-music, .fa-thumbs-up, .fa-flag, .fa-bookmark, .fa-paperclip, .fa-bug, .fa-rocket, .fa-puzzle-piece, .fa-address-book, .fa-address-card, .fa-briefcase, .fa-percent, .fa-qrcode, .fa-barcode, .fa-at, .fa-wifi, .fa-cutlery, .fa-certificate, .fa-fire, .fa-leaf)::before { font-family: 'EvoFLAT Icons'; font-weight: 400; }
+:is(.fa, .fas, .far, .fab):is(.fa-plus, .fa-lock, .fa-unlock, .fa-unlock-alt, .fa-refresh, .fa-pencil-square-o, .fa-edit, .fa-pencil, .fa-info, .fa-info-circle, .fa-question-circle, .fa-file-o, .fa-file, .fa-file-text, .fa-file-text-o, .fa-file-code-o, .fa-file-word-o, .fa-file-pdf-o, .fa-file-excel-o, .fa-file-image-o, .fa-file-archive-o, .fa-files-o, .fa-clone, .fa-copy, .fa-angle-right, .fa-angle-left, .fa-angle-down, .fa-angle-up, .fa-chevron-right, .fa-chevron-left, .fa-chevron-down, .fa-chevron-up, .fa-adjust, .fa-code, .fa-list-alt, .fa-list, .fa-bars, .fa-navicon, .fa-reorder, .fa-link, .fa-chain, .fa-chain-broken, .fa-unlink, .fa-th-large, .fa-th, .fa-table, .fa-trash, .fa-trash-o, .fa-eye, .fa-eye-slash, .fa-times, .fa-close, .fa-remove, .fa-times-circle, .fa-times-circle-o, .fa-minus, .fa-minus-circle, .fa-exclamation-triangle, .fa-warning, .fa-exclamation-circle, .fa-user, .fa-user-o, .fa-user-plus, .fa-users, .fa-group, .fa-user-circle, .fa-user-circle-o, .fa-user-secret, .fa-male, .fa-plug, .fa-newspaper-o, .fa-folder, .fa-folder-o, .fa-folder-open, .fa-folder-open-o, .fa-sort, .fa-sort-numeric-asc, .fa-sort-alpha-asc, .fa-check, .fa-check-circle, .fa-check-circle-o, .fa-check-square, .fa-check-square-o, .fa-square-o, .fa-search, .fa-paint-brush, .fa-cog, .fa-gear, .fa-cogs, .fa-gears, .fa-sliders, .fa-wrench, .fa-arrows, .fa-undo, .fa-repeat, .fa-reply, .fa-sitemap, .fa-plus-circle, .fa-envelope, .fa-envelope-o, .fa-download, .fa-upload, .fa-cloud-download, .fa-cloud-upload, .fa-cubes, .fa-cube, .fa-archive, .fa-sign-out, .fa-sign-in, .fa-recycle, .fa-floppy-o, .fa-save, .fa-database, .fa-hdd-o, .fa-server, .fa-calendar, .fa-calendar-o, .fa-calendar-times-o, .fa-clock-o, .fa-history, .fa-hourglass, .fa-play, .fa-stop, .fa-pause, .fa-forward, .fa-legal, .fa-home, .fa-external-link, .fa-camera, .fa-image, .fa-picture-o, .fa-universal-access, .fa-font, .fa-i-cursor, .fa-circle, .fa-circle-o, .fa-arrow-left, .fa-arrow-right, .fa-arrow-up, .fa-arrow-down, .fa-arrow-circle-up, .fa-arrow-circle-down, .fa-arrow-circle-o-up, .fa-arrow-circle-o-down, .fa-caret-square-o-left, .fa-window-maximize, .fa-expand, .fa-compress, .fa-tachometer, .fa-dashboard, .fa-spinner, .fa-object-group, .fa-desktop, .fa-ban, .fa-tasks, .fa-star, .fa-star-o, .fa-heart, .fa-tag, .fa-tags, .fa-globe, .fa-book, .fa-comment, .fa-comments, .fa-github, .fa-telegram, .fa-rss, .fa-key, .fa-shield, .fa-bell, .fa-bolt, .fa-magic, .fa-print, .fa-filter, .fa-bar-chart, .fa-line-chart, .fa-pie-chart, .fa-lightbulb-o, .fa-map-marker, .fa-phone, .fa-shopping-cart, .fa-css3, .fa-html5, .fa-inbox, .fa-eraser, .fa-paper-plane, .fa-exchange, .fa-random, .fa-credit-card, .fa-money, .fa-truck, .fa-gift, .fa-bullhorn, .fa-language, .fa-video-camera, .fa-music, .fa-thumbs-up, .fa-flag, .fa-bookmark, .fa-paperclip, .fa-bug, .fa-rocket, .fa-puzzle-piece, .fa-address-book, .fa-address-card, .fa-briefcase, .fa-percent, .fa-qrcode, .fa-barcode, .fa-at, .fa-wifi, .fa-cutlery, .fa-certificate, .fa-fire, .fa-leaf)::before { display: inline-block; line-height: 1; vertical-align: -.125em; }
+:is(.fa, .fas, .far, .fab).fa-plus.fa-plus::before { content: "\f64d"; }
+:is(.fa, .fas, .far, .fab).fa-lock.fa-lock::before { content: "\f47a"; }
+:is(.fa, .fas, .far, .fab).fa-unlock.fa-unlock::before, :is(.fa, .fas, .far, .fab).fa-unlock-alt.fa-unlock-alt::before { content: "\f5ff"; }
+:is(.fa, .fas, .far, .fab).fa-refresh.fa-refresh::before, :is(.fa, .fas, .far, .fab).fa-repeat.fa-repeat::before { content: "\f116"; }
+:is(.fa, .fas, .far, .fab).fa-pencil-square-o.fa-pencil-square-o::before, :is(.fa, .fas, .far, .fab).fa-edit.fa-edit::before { content: "\f4ca"; }
+:is(.fa, .fas, .far, .fab).fa-pencil.fa-pencil::before { content: "\f4c9"; }
+:is(.fa, .fas, .far, .fab).fa-info.fa-info::before { content: "\f646"; }
+:is(.fa, .fas, .far, .fab).fa-info-circle.fa-info-circle::before { content: "\f430"; }
+:is(.fa, .fas, .far, .fab).fa-question-circle.fa-question-circle::before { content: "\f504"; }
+:is(.fa, .fas, .far, .fab).fa-file-o.fa-file-o::before { content: "\f392"; }
+:is(.fa, .fas, .far, .fab).fa-file.fa-file::before { content: "\f369"; }
+:is(.fa, .fas, .far, .fab).fa-file-text.fa-file-text::before { content: "\f38a"; }
+:is(.fa, .fas, .far, .fab).fa-file-text-o.fa-file-text-o::before { content: "\f38b"; }
+:is(.fa, .fas, .far, .fab).fa-file-code-o.fa-file-code-o::before { content: "\f362"; }
+:is(.fa, .fas, .far, .fab).fa-file-word-o.fa-file-word-o::before { content: "\f38d"; }
+:is(.fa, .fas, .far, .fab).fa-file-pdf-o.fa-file-pdf-o::before { content: "\f63e"; }
+:is(.fa, .fas, .far, .fab).fa-file-excel-o.fa-file-excel-o::before { content: "\f368"; }
+:is(.fa, .fas, .far, .fab).fa-file-image-o.fa-file-image-o::before { content: "\f36d"; }
+:is(.fa, .fas, .far, .fab).fa-file-archive-o.fa-file-archive-o::before { content: "\f391"; }
+:is(.fa, .fas, .far, .fab).fa-files-o.fa-files-o::before { content: "\f3c2"; }
+:is(.fa, .fas, .far, .fab).fa-clone.fa-clone::before, :is(.fa, .fas, .far, .fab).fa-copy.fa-copy::before { content: "\f759"; }
+:is(.fa, .fas, .far, .fab).fa-angle-right.fa-angle-right::before, :is(.fa, .fas, .far, .fab).fa-chevron-right.fa-chevron-right::before { content: "\f285"; }
+:is(.fa, .fas, .far, .fab).fa-angle-left.fa-angle-left::before, :is(.fa, .fas, .far, .fab).fa-chevron-left.fa-chevron-left::before { content: "\f284"; }
+:is(.fa, .fas, .far, .fab).fa-angle-down.fa-angle-down::before, :is(.fa, .fas, .far, .fab).fa-chevron-down.fa-chevron-down::before { content: "\f282"; }
+:is(.fa, .fas, .far, .fab).fa-angle-up.fa-angle-up::before, :is(.fa, .fas, .far, .fab).fa-chevron-up.fa-chevron-up::before { content: "\f286"; }
+:is(.fa, .fas, .far, .fab).fa-adjust.fa-adjust::before { content: "\f288"; }
+:is(.fa, .fas, .far, .fab).fa-code.fa-code::before { content: "\f2c6"; }
+:is(.fa, .fas, .far, .fab).fa-list-alt.fa-list-alt::before { content: "\f227"; }
+:is(.fa, .fas, .far, .fab).fa-list.fa-list::before { content: "\f478"; }
+:is(.fa, .fas, .far, .fab).fa-bars.fa-bars::before, :is(.fa, .fas, .far, .fab).fa-navicon.fa-navicon::before, :is(.fa, .fas, .far, .fab).fa-reorder.fa-reorder::before { content: "\f479"; }
+:is(.fa, .fas, .far, .fab).fa-link.fa-link::before, :is(.fa, .fas, .far, .fab).fa-chain.fa-chain::before { content: "\f470"; }
+:is(.fa, .fas, .far, .fab).fa-chain-broken.fa-chain-broken::before, :is(.fa, .fas, .far, .fab).fa-unlink.fa-unlink::before { content: "\f567"; }
+:is(.fa, .fas, .far, .fab).fa-th-large.fa-th-large::before { content: "\f3fb"; }
+:is(.fa, .fas, .far, .fab).fa-th.fa-th::before { content: "\f3f8"; }
+:is(.fa, .fas, .far, .fab).fa-table.fa-table::before { content: "\f5aa"; }
+:is(.fa, .fas, .far, .fab).fa-trash.fa-trash::before { content: "\f78a"; }
+:is(.fa, .fas, .far, .fab).fa-trash-o.fa-trash-o::before { content: "\f78b"; }
+:is(.fa, .fas, .far, .fab).fa-eye.fa-eye::before { content: "\f341"; }
+:is(.fa, .fas, .far, .fab).fa-eye-slash.fa-eye-slash::before { content: "\f340"; }
+:is(.fa, .fas, .far, .fab).fa-times.fa-times::before, :is(.fa, .fas, .far, .fab).fa-close.fa-close::before, :is(.fa, .fas, .far, .fab).fa-remove.fa-remove::before { content: "\f659"; }
+:is(.fa, .fas, .far, .fab).fa-times-circle.fa-times-circle::before, :is(.fa, .fas, .far, .fab).fa-times-circle-o.fa-times-circle-o::before { content: "\f623"; }
+:is(.fa, .fas, .far, .fab).fa-minus.fa-minus::before { content: "\f63b"; }
+:is(.fa, .fas, .far, .fab).fa-minus-circle.fa-minus-circle::before { content: "\f2e6"; }
+:is(.fa, .fas, .far, .fab).fa-exclamation-triangle.fa-exclamation-triangle::before, :is(.fa, .fas, .far, .fab).fa-warning.fa-warning::before { content: "\f33a"; }
+:is(.fa, .fas, .far, .fab).fa-exclamation-circle.fa-exclamation-circle::before { content: "\f332"; }
+:is(.fa, .fas, .far, .fab).fa-user.fa-user::before { content: "\f4da"; }
+:is(.fa, .fas, .far, .fab).fa-user-o.fa-user-o::before { content: "\f4e1"; }
+:is(.fa, .fas, .far, .fab).fa-user-plus.fa-user-plus::before { content: "\f4dc"; }
+:is(.fa, .fas, .far, .fab).fa-users.fa-users::before, :is(.fa, .fas, .far, .fab).fa-group.fa-group::before { content: "\f4cf"; }
+:is(.fa, .fas, .far, .fab).fa-user-circle.fa-user-circle::before, :is(.fa, .fas, .far, .fab).fa-user-circle-o.fa-user-circle-o::before { content: "\f4d7"; }
+:is(.fa, .fas, .far, .fab).fa-user-secret.fa-user-secret::before { content: "\f777"; }
+:is(.fa, .fas, .far, .fab).fa-male.fa-male::before { content: "\f8f9"; }
+:is(.fa, .fas, .far, .fab).fa-plug.fa-plug::before { content: "\f4f6"; }
+:is(.fa, .fas, .far, .fab).fa-newspaper-o.fa-newspaper-o::before { content: "\f4a3"; }
+:is(.fa, .fas, .far, .fab).fa-folder.fa-folder::before { content: "\f3d1"; }
+:is(.fa, .fas, .far, .fab).fa-folder-o.fa-folder-o::before { content: "\f3d7"; }
+:is(.fa, .fas, .far, .fab).fa-folder-open.fa-folder-open::before, :is(.fa, .fas, .far, .fab).fa-folder-open-o.fa-folder-open-o::before { content: "\f3d8"; }
+:is(.fa, .fas, .far, .fab).fa-sort.fa-sort::before { content: "\f127"; }
+:is(.fa, .fas, .far, .fab).fa-sort-numeric-asc.fa-sort-numeric-asc::before { content: "\f577"; }
+:is(.fa, .fas, .far, .fab).fa-sort-alpha-asc.fa-sort-alpha-asc::before { content: "\f571"; }
+:is(.fa, .fas, .far, .fab).fa-check.fa-check::before { content: "\f633"; }
+:is(.fa, .fas, .far, .fab).fa-check-circle.fa-check-circle::before { content: "\f26a"; }
+:is(.fa, .fas, .far, .fab).fa-check-circle-o.fa-check-circle-o::before { content: "\f26b"; }
+:is(.fa, .fas, .far, .fab).fa-check-square.fa-check-square::before { content: "\f26c"; }
+:is(.fa, .fas, .far, .fab).fa-check-square-o.fa-check-square-o::before { content: "\f26d"; }
+:is(.fa, .fas, .far, .fab).fa-square-o.fa-square-o::before { content: "\f584"; }
+:is(.fa, .fas, .far, .fab).fa-search.fa-search::before { content: "\f52a"; }
+:is(.fa, .fas, .far, .fab).fa-paint-brush.fa-paint-brush::before { content: "\f1d7"; }
+:is(.fa, .fas, .far, .fab).fa-cog.fa-cog::before, :is(.fa, .fas, .far, .fab).fa-gear.fa-gear::before { content: "\f3e2"; }
+:is(.fa, .fas, .far, .fab).fa-cogs.fa-cogs::before, :is(.fa, .fas, .far, .fab).fa-gears.fa-gears::before { content: "\f3e3"; }
+:is(.fa, .fas, .far, .fab).fa-sliders.fa-sliders::before { content: "\f56b"; }
+:is(.fa, .fas, .far, .fab).fa-wrench.fa-wrench::before { content: "\f621"; }
+:is(.fa, .fas, .far, .fab).fa-arrows.fa-arrows::before { content: "\f14e"; }
+:is(.fa, .fas, .far, .fab).fa-undo.fa-undo::before { content: "\f117"; }
+:is(.fa, .fas, .far, .fab).fa-reply.fa-reply::before { content: "\f51f"; }
+:is(.fa, .fas, .far, .fab).fa-sitemap.fa-sitemap::before { content: "\f2ed"; }
+:is(.fa, .fas, .far, .fab).fa-plus-circle.fa-plus-circle::before { content: "\f4fa"; }
+:is(.fa, .fas, .far, .fab).fa-envelope.fa-envelope::before { content: "\f32c"; }
+:is(.fa, .fas, .far, .fab).fa-envelope-o.fa-envelope-o::before { content: "\f32f"; }
+:is(.fa, .fas, .far, .fab).fa-download.fa-download::before { content: "\f30a"; }
+:is(.fa, .fas, .far, .fab).fa-upload.fa-upload::before { content: "\f603"; }
+:is(.fa, .fas, .far, .fab).fa-cloud-download.fa-cloud-download::before { content: "\f29b"; }
+:is(.fa, .fas, .far, .fab).fa-cloud-upload.fa-cloud-upload::before { content: "\f2c0"; }
+:is(.fa, .fas, .far, .fab).fa-cubes.fa-cubes::before { content: "\f685"; }
+:is(.fa, .fas, .far, .fab).fa-cube.fa-cube::before { content: "\f1c7"; }
+:is(.fa, .fas, .far, .fab).fa-archive.fa-archive::before { content: "\f10c"; }
+:is(.fa, .fas, .far, .fab).fa-sign-out.fa-sign-out::before { content: "\f1c3"; }
+:is(.fa, .fas, .far, .fab).fa-sign-in.fa-sign-in::before { content: "\f1be"; }
+:is(.fa, .fas, .far, .fab).fa-recycle.fa-recycle::before { content: "\f64f"; }
+:is(.fa, .fas, .far, .fab).fa-floppy-o.fa-floppy-o::before, :is(.fa, .fas, .far, .fab).fa-save.fa-save::before { content: "\f7d8"; }
+:is(.fa, .fas, .far, .fab).fa-database.fa-database::before { content: "\f8be"; }
+:is(.fa, .fas, .far, .fab).fa-hdd-o.fa-hdd-o::before { content: "\f412"; }
+:is(.fa, .fas, .far, .fab).fa-server.fa-server::before { content: "\f410"; }
+:is(.fa, .fas, .far, .fab).fa-calendar.fa-calendar::before { content: "\f1e7"; }
+:is(.fa, .fas, .far, .fab).fa-calendar-o.fa-calendar-o::before { content: "\f1f6"; }
+:is(.fa, .fas, .far, .fab).fa-calendar-times-o.fa-calendar-times-o::before { content: "\f1f5"; }
+:is(.fa, .fas, .far, .fab).fa-clock-o.fa-clock-o::before { content: "\f293"; }
+:is(.fa, .fas, .far, .fab).fa-history.fa-history::before { content: "\f292"; }
+:is(.fa, .fas, .far, .fab).fa-hourglass.fa-hourglass::before { content: "\f41f"; }
+:is(.fa, .fas, .far, .fab).fa-play.fa-play::before { content: "\f4f4"; }
+:is(.fa, .fas, .far, .fab).fa-stop.fa-stop::before { content: "\f592"; }
+:is(.fa, .fas, .far, .fab).fa-pause.fa-pause::before { content: "\f4c3"; }
+:is(.fa, .fas, .far, .fab).fa-forward.fa-forward::before { content: "\f7f3"; }
+:is(.fa, .fas, .far, .fab).fa-legal.fa-legal::before { content: "\f3ff"; }
+:is(.fa, .fas, .far, .fab).fa-home.fa-home::before { content: "\f424"; }
+:is(.fa, .fas, .far, .fab).fa-external-link.fa-external-link::before { content: "\f1c5"; }
+:is(.fa, .fas, .far, .fab).fa-camera.fa-camera::before { content: "\f219"; }
+:is(.fa, .fas, .far, .fab).fa-image.fa-image::before, :is(.fa, .fas, .far, .fab).fa-picture-o.fa-picture-o::before { content: "\f42a"; }
+:is(.fa, .fas, .far, .fab).fa-universal-access.fa-universal-access::before { content: "\f825"; }
+:is(.fa, .fas, .far, .fab).fa-font.fa-font::before { content: "\f3da"; }
+:is(.fa, .fas, .far, .fab).fa-i-cursor.fa-i-cursor::before { content: "\f2e2"; }
+:is(.fa, .fas, .far, .fab).fa-circle.fa-circle::before { content: "\f287"; }
+:is(.fa, .fas, .far, .fab).fa-circle-o.fa-circle-o::before { content: "\f28a"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-left.fa-arrow-left::before { content: "\f12f"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-right.fa-arrow-right::before { content: "\f138"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-up.fa-arrow-up::before { content: "\f148"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-down.fa-arrow-down::before { content: "\f128"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-circle-up.fa-arrow-circle-up::before { content: "\f139"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-circle-down.fa-arrow-circle-down::before { content: "\f118"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-circle-o-up.fa-arrow-circle-o-up::before { content: "\f13a"; }
+:is(.fa, .fas, .far, .fab).fa-arrow-circle-o-down.fa-arrow-circle-o-down::before { content: "\f119"; }
+:is(.fa, .fas, .far, .fab).fa-caret-square-o-left.fa-caret-square-o-left::before { content: "\f45f"; }
+:is(.fa, .fas, .far, .fab).fa-window-maximize.fa-window-maximize::before { content: "\f620"; }
+:is(.fa, .fas, .far, .fab).fa-expand.fa-expand::before { content: "\f3df"; }
+:is(.fa, .fas, .far, .fab).fa-compress.fa-compress::before { content: "\f3de"; }
+:is(.fa, .fas, .far, .fab).fa-tachometer.fa-tachometer::before, :is(.fa, .fas, .far, .fab).fa-dashboard.fa-dashboard::before { content: "\f580"; }
+:is(.fa, .fas, .far, .fab).fa-spinner.fa-spinner::before { content: "\f130"; }
+:is(.fa, .fas, .far, .fab).fa-object-group.fa-object-group::before { content: "\f2c9"; }
+:is(.fa, .fas, .far, .fab).fa-desktop.fa-desktop::before { content: "\f302"; }
+:is(.fa, .fas, .far, .fab).fa-ban.fa-ban::before { content: "\f6b6"; }
+:is(.fa, .fas, .far, .fab).fa-tasks.fa-tasks::before { content: "\f477"; }
+:is(.fa, .fas, .far, .fab).fa-star.fa-star::before { content: "\f586"; }
+:is(.fa, .fas, .far, .fab).fa-star-o.fa-star-o::before { content: "\f588"; }
+:is(.fa, .fas, .far, .fab).fa-heart.fa-heart::before { content: "\f415"; }
+:is(.fa, .fas, .far, .fab).fa-tag.fa-tag::before { content: "\f5af"; }
+:is(.fa, .fas, .far, .fab).fa-tags.fa-tags::before { content: "\f5b1"; }
+:is(.fa, .fas, .far, .fab).fa-globe.fa-globe::before { content: "\f3ee"; }
+:is(.fa, .fas, .far, .fab).fa-book.fa-book::before { content: "\f192"; }
+:is(.fa, .fas, .far, .fab).fa-comment.fa-comment::before { content: "\f24b"; }
+:is(.fa, .fas, .far, .fab).fa-comments.fa-comments::before { content: "\f249"; }
+:is(.fa, .fas, .far, .fab).fa-github.fa-github::before { content: "\f3ed"; }
+:is(.fa, .fas, .far, .fab).fa-telegram.fa-telegram::before { content: "\f5b3"; }
+:is(.fa, .fas, .far, .fab).fa-rss.fa-rss::before { content: "\f521"; }
+:is(.fa, .fas, .far, .fab).fa-key.fa-key::before { content: "\f44e"; }
+:is(.fa, .fas, .far, .fab).fa-shield.fa-shield::before { content: "\f536"; }
+:is(.fa, .fas, .far, .fab).fa-bell.fa-bell::before { content: "\f189"; }
+:is(.fa, .fas, .far, .fab).fa-bolt.fa-bolt::before { content: "\f46e"; }
+:is(.fa, .fas, .far, .fab).fa-magic.fa-magic::before { content: "\f675"; }
+:is(.fa, .fas, .far, .fab).fa-print.fa-print::before { content: "\f500"; }
+:is(.fa, .fas, .far, .fab).fa-filter.fa-filter::before { content: "\f3e0"; }
+:is(.fa, .fas, .far, .fab).fa-bar-chart.fa-bar-chart::before { content: "\f17a"; }
+:is(.fa, .fas, .far, .fab).fa-line-chart.fa-line-chart::before { content: "\f3f2"; }
+:is(.fa, .fas, .far, .fab).fa-pie-chart.fa-pie-chart::before { content: "\f4e8"; }
+:is(.fa, .fas, .far, .fab).fa-lightbulb-o.fa-lightbulb-o::before { content: "\f46b"; }
+:is(.fa, .fas, .far, .fab).fa-map-marker.fa-map-marker::before { content: "\f3e7"; }
+:is(.fa, .fas, .far, .fab).fa-phone.fa-phone::before { content: "\f5b4"; }
+:is(.fa, .fas, .far, .fab).fa-shopping-cart.fa-shopping-cart::before { content: "\f23d"; }
+:is(.fa, .fas, .far, .fab).fa-css3.fa-css3::before { content: "\f742"; }
+:is(.fa, .fas, .far, .fab).fa-html5.fa-html5::before { content: "\f749"; }
+:is(.fa, .fas, .far, .fab).fa-inbox.fa-inbox::before { content: "\f42c"; }
+:is(.fa, .fas, .far, .fab).fa-eraser.fa-eraser::before { content: "\f330"; }
+:is(.fa, .fas, .far, .fab).fa-paper-plane.fa-paper-plane::before { content: "\f6b9"; }
+:is(.fa, .fas, .far, .fab).fa-exchange.fa-exchange::before { content: "\f12b"; }
+:is(.fa, .fas, .far, .fab).fa-random.fa-random::before { content: "\f544"; }
+:is(.fa, .fas, .far, .fab).fa-credit-card.fa-credit-card::before { content: "\f2db"; }
+:is(.fa, .fas, .far, .fab).fa-money.fa-money::before { content: "\f247"; }
+:is(.fa, .fas, .far, .fab).fa-truck.fa-truck::before { content: "\f5ea"; }
+:is(.fa, .fas, .far, .fab).fa-gift.fa-gift::before { content: "\f3eb"; }
+:is(.fa, .fas, .far, .fab).fa-bullhorn.fa-bullhorn::before { content: "\f483"; }
+:is(.fa, .fas, .far, .fab).fa-language.fa-language::before { content: "\f658"; }
+:is(.fa, .fas, .far, .fab).fa-video-camera.fa-video-camera::before { content: "\f21c"; }
+:is(.fa, .fas, .far, .fab).fa-music.fa-music::before { content: "\f4a0"; }
+:is(.fa, .fas, .far, .fab).fa-thumbs-up.fa-thumbs-up::before { content: "\f406"; }
+:is(.fa, .fas, .far, .fab).fa-flag.fa-flag::before { content: "\f3cb"; }
+:is(.fa, .fas, .far, .fab).fa-bookmark.fa-bookmark::before { content: "\f199"; }
+:is(.fa, .fas, .far, .fab).fa-paperclip.fa-paperclip::before { content: "\f4b3"; }
+:is(.fa, .fas, .far, .fab).fa-bug.fa-bug::before { content: "\f1db"; }
+:is(.fa, .fas, .far, .fab).fa-rocket.fa-rocket::before { content: "\f844"; }
+:is(.fa, .fas, .far, .fab).fa-puzzle-piece.fa-puzzle-piece::before { content: "\f502"; }
+:is(.fa, .fas, .far, .fab).fa-address-book.fa-address-book::before { content: "\f4db"; }
+:is(.fa, .fas, .far, .fab).fa-address-card.fa-address-card::before { content: "\f8c8"; }
+:is(.fa, .fas, .far, .fab).fa-briefcase.fa-briefcase::before { content: "\f1cb"; }
+:is(.fa, .fas, .far, .fab).fa-percent.fa-percent::before { content: "\f4d1"; }
+:is(.fa, .fas, .far, .fab).fa-qrcode.fa-qrcode::before { content: "\f6ae"; }
+:is(.fa, .fas, .far, .fab).fa-barcode.fa-barcode::before { content: "\f602"; }
+:is(.fa, .fas, .far, .fab).fa-at.fa-at::before { content: "\f152"; }
+:is(.fa, .fas, .far, .fab).fa-wifi.fa-wifi::before { content: "\f61c"; }
+:is(.fa, .fas, .far, .fab).fa-cutlery.fa-cutlery::before { content: "\f91a"; }
+:is(.fa, .fas, .far, .fab).fa-certificate.fa-certificate::before { content: "\f4b5"; }
+:is(.fa, .fas, .far, .fab).fa-fire.fa-fire::before { content: "\f7f6"; }
+:is(.fa, .fas, .far, .fab).fa-leaf.fa-leaf::before { content: "\f5e1"; }
+/* icons written in the css of the theme */
+.panel-title > a::before, a.man_el_name:before, .tab-page .tab-header[data-toggle="collapse"]::after, .table.data thead :is(.sortable, .sortable-text) a::after, #treeRoot a[data-private="1"] .icon::after { font-family: 'EvoFLAT Icons' !important; font-weight: 400 !important; }
+.panel-title > a::before, .tab-page .tab-header[data-toggle="collapse"]::after, .table.data thead :is(.sortable, .sortable-text) a::after { content: "\f282"; }
+.panel-title > a.collapsed::before { content: "\f285"; }
+.table.data thead :is(.sortable, .sortable-text).forwardSort a::after { content: "\f286"; }
+a.man_el_name.site_templates:before { content: "\f4a3"; }
+a.man_el_name.site_tmplvars:before { content: "\f227"; }
+a.man_el_name.site_htmlsnippets:before { content: "\f3fb"; }
+a.man_el_name.site_snippets:before { content: "\f2c6"; }
+a.man_el_name.site_plugins:before { content: "\f4f6"; }
+a.man_el_name.site_modules:before { content: "\f1c7"; }
+#treeRoot a[data-private="1"] .icon::after { content: "\f47a"; }
+.form-control-name .custom-control .fa-lock::before { content: "\f5ff"; }
+.form-control-name .custom-control input:checked ~ .fa-lock::before { content: "\f47a"; }

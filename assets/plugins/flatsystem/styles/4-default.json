@@ -1,0 +1,21 @@
+{
+  "theme": "EvoFLAT",
+  "version": "2.0.0",
+  "name": "Default style",
+  "settings": {
+    "flt_main-color": "#0275d8",
+    "flt_main-menu-color": "#343944",
+    "flt_dark-main-menu-color": "#202329",
+    "flt_item-tree-color": "#0275d8",
+    "flt_dark-item-tree-color": "#7cb2dc",
+    "flt_links-color": "#0275d8",
+    "flt_dark-links-color": "#7cb2dc",
+    "flt_tabs_style": "bordered",
+    "flt_buttons_style": "simple",
+    "flt_title_icon": "grey",
+    "flt_menu_height": "compact",
+    "flt_menu_borders": "none",
+    "flt_radius": "0.1",
+    "flt_menu-hover-color": "#1976d2"
+  }
+}

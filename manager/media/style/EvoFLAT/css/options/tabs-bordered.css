@@ -1,0 +1,10 @@
+/* option: bordered tab, as in the default theme */
+html body div.dynamic-tab-pane-control .tab-row .tab::after, html body div.dynamic-tab-pane-control .tab-row .tab.hover::after, html body div.dynamic-tab-pane-control .tab-row .tab.selected::after, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover::after { display: none; }
+/* the border is there in every state, without transition: the tabs do not move and no line flashes on the previous one */
+html body div.dynamic-tab-pane-control .tab-row .tab { border: 1px solid transparent; border-bottom: none; transition: background-color .2s ease-in; }
+html body div.dynamic-tab-pane-control .tab-row .tab.selected, html body div.dynamic-tab-pane-control .tab-row .tab.selected.hover { background-color: #fff; color: #444; border-color: #ddd; border-radius: 0; transition: none; box-shadow: 0 2px 0 #fff; }
+html body div.dynamic-tab-pane-control .tab-row .tab.selected span { color: #444; }
+html body div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(128, 128, 128, 0.1); color: #444; }
+html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover { background-color: var(--darkness-grey); color: #eee; border-color: #414449; box-shadow: 0 2px 0 var(--darkness-grey); }
+html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected span { color: #eee; }
+html body.darkness div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(255, 255, 255, 0.06); color: #fff; }

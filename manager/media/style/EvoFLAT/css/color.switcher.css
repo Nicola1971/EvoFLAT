@@ -17,6 +17,7 @@
 }
 .evocp-icon {
     position: absolute;
+    bottom: 60px;
     width: 34px;
     height: 29px;
     vertical-align: middle;
@@ -281,7 +282,7 @@ i.evocpicon:hover {
 }
 /*fix for mainmenu*/
 
-.darkness #mainMenu.show .nav > li.dropdown.hover > a {
+:is(.dark, .darkness) #mainMenu.show .nav > li.dropdown.hover > a {
     color: #fff!important;
 }
 /* color picker*/
@@ -305,3 +306,5 @@ i.evocpicon:hover {
     border: 0px solid #2f323a;
 }
 .panel-heading.subhead, .darkness .panel-heading.subhead {background:transparent}
+/* navbar left */
+.navbar-left .evocp-box { top: 0; }

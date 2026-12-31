@@ -11,8 +11,8 @@ input[type=checkbox]:hover, input[type=radio]:hover { border-color: #bcbcbc }
 input[type=checkbox]:active, input[type=radio]:active { background-color: #fafafa; }
 input[type=checkbox]:focus, input[type=radio]:focus { border-color: #4d8ef9 !important; box-shadow: 0 0 0 1px rgba(77, 142, 249, 0.5) }
 input[type=checkbox]:checked, input[type=radio]:checked { background-position: 50% 50% }
-button, input, optgroup, select, textarea { position: relative; font-family: sans-serif; font-size: 0.8125rem; line-height: 1.23076923; margin: 0; -webkit-appearance: none; -moz-appearance: none; }
-.form-control, input[type=text]:not(.form-control), input[type=password], input[type=number], input[type=email], input[type=date], input[type=url], input[type=search], select, textarea { display: inline-block; width: 100%; max-width: 100%; padding: 0.46153846em .5em; line-height: 1.23076923; vertical-align: inherit; font-size: 0.8125rem; color: #464a4c; background-color: #fff; -webkit-background-clip: padding-box; background-clip: padding-box; border: 1px solid #d4d4d4; border-radius: .1em; -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s; transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s; -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s; }
+button, input, optgroup, select, textarea { position: relative; font-family: var(--main-font, sans-serif); font-size: 0.8125rem; line-height: 1.23076923; margin: 0; -webkit-appearance: none; -moz-appearance: none; }
+.form-control, input[type=text]:not(.form-control), input[type=password], input[type=number], input[type=email], input[type=date], input[type=url], input[type=search], select, textarea { display: inline-block; width: 100%; max-width: 100%; height: auto; padding: 0.46153846em .5em; line-height: 1.23076923; vertical-align: inherit; font-size: 0.8125rem; color: #464a4c; background-color: #fff; -webkit-background-clip: padding-box; background-clip: padding-box; border: 1px solid #d4d4d4; border-radius: .1em; -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s; transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s; -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s; }
 .form-control:focus, input:not([type=radio]):not([type=checkbox]):focus, select:focus, textarea:focus, .btn.focus, .btn:focus { z-index: 3; outline-offset: -1px; outline: rgba(77, 142, 249, 0.5) solid 2px; border-color: #66afe9; }
 input:not([type=button]):not([type=submit]):hover:not(:focus), select:hover:not(:focus), textarea:hover:not(:focus) { border-color: #bbb; transition: border-color 0s, background-position .1s; }
 .btn, button:not(.btn), input[type=button]:not(.btn), input[type=submit]:not(.btn) { display: inline-block; padding: 0.46153846em 1em; line-height: 1.23076923; vertical-align: inherit; text-align: center; text-decoration: none; font-size: 0.8125rem; font-weight: 400; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; background-color: #fff; border: 1px solid #d4d4d4; border-radius: .1em; -webkit-transition: all .2s ease-in-out; -o-transition: all .2s ease-in-out; transition: all .2s ease-in-out }
@@ -49,15 +49,12 @@ input[type=range] { -webkit-appearance: slider-horizontal; -moz-appearance: init
 ::-ms-value { border: none; margin: 0; padding: 0 0 1px; line-height: 1 }
 select::-ms-expand { display: none; }
 ::-moz-focus-inner { border: 0; padding: 0; }
-@-moz-document url-prefix() {
-select:not([size]):not([multiple]) { text-indent: -2px }
-}
 input[type=checkbox]:checked { border: 1px solid #5cb85c; background-color: #5cb85c;  }
 input[type=radio]:checked { border: 1px solid #5cb85c; background-color: #fff;  }
 select option {font-size:1.2em;}
 input[type=checkbox]:disabled{ border: 1px solid #eee; background-color: #eee!important;  }
 .darkness input[type=checkbox]:disabled{ border: 1px solid #48505c!important; background-color: var(--darkness-grey)!important;  }
-.darkness input[type=text], .darkness textarea { background-color: var(--darkness-grey); border-color: #48505c; color: #e6e6e6;}
+.darkness input[type=text], .darkness input[type=search], .darkness input[type=password], .darkness input[type=number], .darkness input[type=email], .darkness input[type=url], .darkness input[type=tel], .darkness input[type=date], .darkness input[type=time], .darkness input[type=datetime-local], .darkness input[type=month], .darkness textarea { background-color: var(--darkness-grey); border-color: #48505c; color: #e6e6e6;}
 .darkness select { background-color: #323840; border-color: #1a1c21; color: #e6e6e6;}
 .darkness select:focus { background-color: #323840; border-color: #1a1c21; color: #fafafa;}
 .darkness input[type=radio] { background-color: #545a64; border-color: #1a1c21; color: #e6e6e6;}
@@ -69,3 +66,7 @@ input[type=checkbox]:disabled{ border: 1px solid #eee; background-color: #eee!im
 .darkness input[type=radio]:checked { background-color: var(--darkness-grey); border-color: #5cb85c; background-position: 50% 50% }
 .darkness input[type=button]{ color: #fff; background-color: var(--default-grey); border-color: #5a6574}
 input[type=button]:hover{ color: #fff; background-color: var(--main-color); border-color: var(--main-color);}
+/* range */
+input[type=range] { width: 12rem; height: 0.3rem; padding: 0; vertical-align: middle; border-radius: 1rem; background-color: rgba(128, 128, 128, 0.35); cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1rem; border: none; border-radius: 50%; background-color: var(--main-color); }
+input[type=range]::-moz-range-thumb { width: 1rem; height: 1rem; border: none; border-radius: 50%; background-color: var(--main-color); }
