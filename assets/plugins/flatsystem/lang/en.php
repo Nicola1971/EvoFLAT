@@ -148,3 +148,6 @@ $_flt['login_box'] = 'Login box';
 $_flt['login_box_theme'] = 'Color of the theme';
 $_flt['login_box_neutral'] = 'Neutral (black or white)';
 $_flt['login_box_help'] = 'Color of the theme: follows the Main Color, or the login box color of the Colors tab. Neutral: black or white, as chosen in the Interface tab';
+$_flt['home_tab'] = 'Dashboard tab';
+$_flt['home_tab_help'] = 'Tab with the home icon, when the global tabs are active. If hidden, the dashboard is opened from the main menu, and the bar appears only when there are other tabs';
+$_flt['home_tab_show'] = 'Show';

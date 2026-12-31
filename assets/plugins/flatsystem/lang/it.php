@@ -148,3 +148,6 @@ $_flt['login_box'] = 'Riquadro di login';
 $_flt['login_box_theme'] = 'Colore del tema';
 $_flt['login_box_neutral'] = 'Neutro (nero o bianco)';
 $_flt['login_box_help'] = 'Colore del tema: segue il colore principale, o il colore del riquadro di login nella scheda Colori. Neutro: nero o bianco, come scelto nella scheda Interfaccia';
+$_flt['home_tab'] = 'Scheda Dashboard';
+$_flt['home_tab_help'] = 'Scheda con l\'icona della casa, quando le schede globali sono attive. Se è nascosta, la dashboard si apre dal menu principale e la barra compare solo quando ci sono altre schede';
+$_flt['home_tab_show'] = 'Mostra';

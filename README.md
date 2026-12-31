@@ -30,7 +30,7 @@ System Settings > **EvoFlat Theme**:
 - **Colors**: Change FLAT theme colors (main color, menu, tabs, title icons, tree links..). The panel shows the theme default next to each color: leave a color empty to use it
 - **Presets**: ready-made color sets (EvoFLAT, Emerald, Indigo, Purple, Crimson, Orange, Slate)
 - **Variants**: ready-made looks (EvoFLAT classic, Modern, Compact, Default style) and your own (json files in `assets/evoflat/`), with export and import of all the settings
-- **Style**: selected tab (colored block, line, soft, bordered), menu height, icons and borders, title icons, colored or simple action buttons, rounded corners, buttons of the tree toolbar, theme mode button in the tree or in the main menu, automatic light/dark mode following the operating system
+- **Style**: selected tab (colored block, line, soft, bordered), menu height, icons and borders, title icons, colored or simple action buttons, rounded corners, dashboard tab, buttons of the tree toolbar, theme mode button in the tree or in the main menu, automatic light/dark mode following the operating system
 - **Icon set**: Font Awesome, [Tabler Icons](https://tabler.io/icons) or [Bootstrap Icons](https://icons.getbootstrap.com), included in the theme
 - **Fonts**: Change default font to google fonts and change font size
 - **Logo & Login**: EVO or custom header logo (wide, square, with a version for the light menu), login logo and its size, login background, login box color and opacity

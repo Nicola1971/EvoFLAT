@@ -153,7 +153,11 @@ switch ($e->name) {
     if (localStorage.getItem("evoflat_files") !== stamp) return;
     Promise.all(files.map(function(file) {
       return fetch("media/style/EvoFLAT/" + file, {cache: "reload", credentials: "same-origin"}).then(function(r) { return r.blob(); }).catch(function() {});
-    })).then(function() { location.reload(); });
+    })).then(function() {
+      // not while the manager is still loading
+      function reload() { setTimeout(function() { location.reload(); }, 50); }
+      if (document.readyState === "complete") reload(); else window.addEventListener("load", reload);
+    });
   } catch (err) {}
 })();
 </script>';
@@ -236,6 +240,12 @@ document.addEventListener("load", function(e) {
         }
         if ($get('flt_menu_borders') === 'none') {
             $rules[] = '#mainMenu .nav > li > a, #mainMenu .nav .label_searchid { border-right-color:transparent; }';
+        }
+        // global tabs: tab of the dashboard. Without it the bar is there only when other tabs are open
+        if ($get('flt_home_tab') === 'hide') {
+            $rules[] = '#main #evo-tab-home { display:none!important; }';
+            $rules[] = '#main .evo-tab-row:not(:has(.tab:not(#evo-tab-home))) { display:none; }';
+            $rules[] = '#main .evo-tab-row:not(:has(.tab:not(#evo-tab-home))) ~ .evo-tab-page { top:0; }';
         }
         // buttons of the tree toolbar
         foreach (array('images' => 'openimages', 'files' => 'openfiles', 'elements' => 'openelements') as $button => $id) {

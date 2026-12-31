@@ -192,6 +192,7 @@ $fltChoices = array(
     'flt_menu_borders' => array($t('menu_borders'), $t('menu_borders_help'), array('' => $t('borders_visible'), 'none' => $t('borders_none'))),
     'flt_title_icon' => array($t('title_icons'), $t('title_icons_help'), array('' => $t('title_circle'), 'filled' => $t('title_filled'), 'soft' => $t('title_soft'), 'plain' => $t('title_plain'), 'grey' => $t('title_grey'))),
     'flt_icon_set' => array($t('icon_set'), $t('icon_set_help'), array('' => $t('icon_fa'), 'tabler' => 'Tabler Icons', 'bootstrap' => 'Bootstrap Icons')),
+    'flt_home_tab' => array($t('home_tab'), $t('home_tab_help'), array('' => $t('home_tab_show'), 'hide' => $t('logo_hide'))),
     'flt_theme_button' => array($t('theme_button'), $t('theme_button_help'), array('' => $t('theme_button_tree'), 'menu' => $t('theme_button_menu'))),
     'flt_auto_mode' => array($t('auto_mode'), $t('auto_mode_help'), array('' => $_lang['no'], '1' => $_lang['yes'])),
 );

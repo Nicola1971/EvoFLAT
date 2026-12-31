@@ -1,8 +1,9 @@
 {
   "name": "EvoFLAT",
-  "type": "plugin",
+  "type": "theme",
+  "element_type": "plugin",
   "name_in_evo": "Flat-SystemSettings",
-  "category": "Manager",
+  "category": "Manager Themes",
   "description": "Customizable manager theme for Evolution CMS 1.4.x CE with control panel: colors, icons, logo, fonts, dark mode. MyExtras: requires Allow packages to install outside the allowed folders",
   "author": "Nicola1971",
   "image": "assets/plugins/flatsystem/thumb.webp"
