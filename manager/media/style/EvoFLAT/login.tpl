@@ -239,7 +239,7 @@
 
         .btn,
         #FMP-email_button {
-            border-radius: 0;
+            border-radius: var(--radius, 0);
         }
         .btn-success,
         #FMP-email_button {
@@ -295,7 +295,7 @@
         .captcha input,
         #FMP-email {
             padding: 0.7em 1em !important;
-            border-radius: 0 !important;
+            border-radius: var(--radius, 0) !important;
             transition: all ease-in-out .3s !important;
         }
         .form-control,

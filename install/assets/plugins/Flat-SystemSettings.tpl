@@ -36,13 +36,13 @@ if (is_file($fltVarsFile) && preg_match_all('/--([a-z-]+)\s*:\s*([^;]+);/', file
     $fltDefaults = array_combine($fltMatches[1], array_map('trim', $fltMatches[2]));
 }
 if (isset($fltDefaults['main-color'])) {
-    $fltDefaults += array('title-icon-color' => $fltDefaults['main-color'], 'menu-hover-color' => $fltDefaults['main-color']);
+    $fltDefaults += array('title-icon-color' => $fltDefaults['main-color'], 'menu-hover-color' => $fltDefaults['main-color'], 'loginbox-color' => $fltDefaults['main-color']);
 }
 $fltNumber = function ($name, $fallback) use (&$fltDefaults) {
     return isset($fltDefaults[$name]) ? (float)$fltDefaults[$name] : $fallback;
 };
 // these follow the Main Color, when it is saved
-$fltFollowMain = array('flt_main-menu-color', 'flt_menu-hover-color', 'flt_selected-tabs-color', 'flt_dark-selected-tabs-color', 'flt_title-icon-color');
+$fltFollowMain = array('flt_main-menu-color', 'flt_menu-hover-color', 'flt_loginbox-color', 'flt_selected-tabs-color', 'flt_dark-selected-tabs-color', 'flt_title-icon-color');
 $e = &$modx->Event;
 // texts of the panel: English, then the language of the manager if it has been translated
 $_flt = array();
@@ -60,7 +60,7 @@ $js = function ($key) use ($t) {
 };
 $output = "";
 $cssOutput = "";
-$settings='col_main~flt_main-color||col_menu~flt_main-menu-color||col_menu_dark~flt_dark-main-menu-color||col_menu_hover~flt_menu-hover-color||col_tree~flt_item-tree-color||col_tree_dark~flt_dark-item-tree-color||col_tabs~flt_selected-tabs-color||col_tabs_dark~flt_dark-selected-tabs-color||col_title~flt_title-icon-color||col_title_dark~flt_dark-title-icon-color||col_links~flt_links-color||col_links_dark~flt_dark-links-color||col_hover~flt_links-hover-color||col_hover_dark~flt_dark-links-hover-color';
+$settings='col_main~flt_main-color||col_menu~flt_main-menu-color||col_menu_dark~flt_dark-main-menu-color||col_menu_hover~flt_menu-hover-color||col_tree~flt_item-tree-color||col_tree_dark~flt_dark-item-tree-color||col_tabs~flt_selected-tabs-color||col_tabs_dark~flt_dark-selected-tabs-color||col_title~flt_title-icon-color||col_title_dark~flt_dark-title-icon-color||col_links~flt_links-color||col_links_dark~flt_dark-links-color||col_hover~flt_links-hover-color||col_hover_dark~flt_dark-links-hover-color||col_login~flt_loginbox-color';
 if ($e->name == 'OnMiscSettingsRender'){
 $settingsArr = !empty($settings) ? explode('||',$settings) : array('Example custom setting~custom_st_example');
 $tabname = !empty($pname) ? $pname : 'EvoFlat Theme';
@@ -350,6 +350,11 @@ $output .= '<tr>
         </tr>
         <tr><td colspan="2"><div class="split"></div></td></tr>';
 
+$output .= '<tr><td nowrap class="warning">' . $t('login_box') . '<br><small>[(flt_loginbox_style)]</small></td><td><select name="flt_loginbox_style" size="1" class="inputBox" style="width:auto;min-width:16rem" onchange="documentDirty=true;">';
+foreach (array('' => $t('login_box_theme'), 'neutral' => $t('login_box_neutral')) as $value => $label) {
+    $output .= '<option value="' . $value . '"' . ($flt('flt_loginbox_style') === (string)$value ? ' selected="selected"' : '') . '>' . $label . '</option>';
+}
+$output .= '</select></td></tr><tr><td width="200">&nbsp;</td><td class="comment">' . $t('login_box_help') . '</td></tr><tr><td colspan="2"><div class="split"></div></td></tr>';
 $output .= '<tr>
             <td nowrap class="warning">'.$t('login_opacity').'<br>
                 <small>[(flt_loginbox_opacity)] <span class="text-muted">'.$t('saved_opacity').' '.$loginbox_opacity.'</span></small>

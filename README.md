@@ -33,7 +33,7 @@ System Settings > **EvoFlat Theme**:
 - **Style**: selected tab (colored block, line, soft, bordered), menu height, icons and borders, title icons, colored or simple action buttons, rounded corners, buttons of the tree toolbar, theme mode button in the tree or in the main menu, automatic light/dark mode following the operating system
 - **Icon set**: Font Awesome, [Tabler Icons](https://tabler.io/icons) or [Bootstrap Icons](https://icons.getbootstrap.com), included in the theme
 - **Fonts**: Change default font to google fonts and change font size
-- **Logo & Login**: EVO or custom header logo (wide, square, with a version for the light menu), login logo and its size, login background, login box opacity
+- **Logo & Login**: EVO or custom header logo (wide, square, with a version for the light menu), login logo and its size, login background, login box color and opacity
 - **Custom Styles**: 	Add your custom styles to change EvoFlat Manager appearance
 
 The panel is in English and Italian. To add a language, copy `assets/plugins/flatsystem/lang/en.php` (`de`, `es`, `fr`, `nl`, `ru` or `uk`) and translate it.

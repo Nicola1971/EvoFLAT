@@ -310,6 +310,30 @@ document.addEventListener("DOMContentLoaded", function() {
         if (is_numeric($opacity)) {
             $setVar('loginbox-opacity', (string)max(0, min(1, (float)$opacity)));
         }
+        $darkLogo = $get('login_form_style') === 'light';
+        // login box in the color of the theme. Neutral: black or white, as chosen in the settings of Evolution
+        if ($get('flt_loginbox_style') !== 'neutral') {
+            $box = $css('flt_loginbox-color') !== '' ? $css('flt_loginbox-color') : $mainColor;
+            if ($box === '' && preg_match('/--main-color\s*:\s*([^;]+);/', (string)@file_get_contents(MODX_MANAGER_PATH . 'media/style/EvoFLAT/css/variables.css'), $found)) {
+                $box = trim($found[1]);
+            }
+            $text = '#fff';
+            if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $box)) {
+                $hex = strlen($box) === 4 ? preg_replace('/([0-9a-f])/i', '$1$1', substr($box, 1)) : substr($box, 1);
+                $rgb = array_map('hexdec', str_split($hex, 2));
+                $box = 'rgba(' . implode(',', $rgb) . ',' . (is_numeric($opacity) ? max(0, min(1, (float)$opacity)) : 0.85) . ')';
+                $text = 0.299 * $rgb[0] + 0.587 * $rgb[1] + 0.114 * $rgb[2] > 170 ? '#222' : '#fff';
+            }
+            if ($box !== '') {
+                $rules[] = 'body .loginbox.loginbox-light, body .loginbox.loginbox-dark { background-color:' . $box . '; }';
+                $darkLogo = $text !== '#fff';
+                $rules[] = 'body .loginbox label, body .loginbox.loginbox-light label.text-muted, body .loginbox form a, body .loginbox.loginbox-light form a, body .loginbox.loginbox-light label#FMP-email_label, body .loginbox label#FMP-email_label, body .loginbox .FMP-message:not(.error), body a#ForgotManagerPassword-show_form { color:' . $text . '!important; }';
+            }
+        }
+        // the EVO logo has a white text: on a light box the one with the dark text. A custom logo is not touched
+        if ($darkLogo && $get('login_logo') === '') {
+            $rules[] = 'body .loginbox #logo { content:url("media/style/EvoFLAT/images/misc/login-logo.png"); }';
+        }
         if ($get('flt_show_login_logo') === '0') {
             $rules[] = 'div.form-group--logo { display:none!important; }';
         }
