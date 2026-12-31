@@ -12,7 +12,7 @@ An advanced, customizable Manager Theme for Evolution CMS 1.4.x CE, based on the
 
 ## Installation
 
-With **MyExtras**, first set *Allow packages to install outside the allowed folders* to **yes** in the module configuration: the theme is in the `manager` folder, which is skipped otherwise. **Extras** copies it without any setting.
+With **MyExtras**, check that *Allow packages to install outside the allowed folders* is set to **yes** in the module configuration (it is the default for new installations from version 1.7.7): the theme is in the `manager` folder, which is skipped otherwise. **Extras** copies it without any setting.
 
 Or unzip the package and copy the `manager` and `assets` folders to the root of your site, then create the two plugins from `install/assets/plugins`.
 
