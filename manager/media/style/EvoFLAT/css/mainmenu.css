@@ -10,9 +10,9 @@
 #mainMenu #settings { float: right; }
 #mainMenu .nav { margin: 0; white-space: nowrap; font-size: 0 }
 #mainMenu .nav > li { position: relative; display: inline-block; font-size: var(--main-menu-font-size); vertical-align: top }
-#mainMenu .nav > li.active > a { color: #fff; background-color: rgba(255, 255, 255, 0.07) }
-#mainMenu .nav > li > a, #mainMenu .nav .label_searchid { border-right: 1px solid rgba(0, 0, 0, 0.08); display: block; position: relative; z-index: 1; padding: 0 1rem; height: var(--menu-height); line-height: var(--menu-height); text-decoration: none; color: #f4f4f4; transition-duration: 0.15s }
-#mainMenu .nav > li > a:hover, #mainMenu .nav .label_searchid:hover { color: #fff; background-color: rgba(255, 255, 255, 0.1) }
+#mainMenu .nav > li.active > a { color: var(--menu-text-hover-color); background-color: rgba(255, 255, 255, 0.07) }
+#mainMenu .nav > li > a, #mainMenu .nav .label_searchid { border-right: 1px solid rgba(0, 0, 0, 0.08); display: block; position: relative; z-index: 1; padding: 0 1rem; height: var(--menu-height); line-height: var(--menu-height); text-decoration: none; color: var(--menu-text-color); transition-duration: 0.15s }
+#mainMenu .nav > li > a:hover, #mainMenu .nav .label_searchid:hover { color: var(--menu-text-hover-color); background-color: rgba(255, 255, 255, 0.1) }
 /*#mainMenu.show .nav > li.dropdown:hover > a, */
 #mainMenu.show .nav > li.dropdown.hover > a { background-color: #fff; color: #444; }
 
@@ -248,3 +248,8 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 .navbar-left #mainMenu #nav > li > a { display: block; float: none; width: 100%; }
 .navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > a, .navbar-left #mainMenu #settings > li#searchform label { height: 2.5rem; line-height: 2.5rem; padding: 0; }
 .navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > :is(a, form) :is(.fa, .fas, .far, .fab) { line-height: 2.5rem; }
+
+#mainMenu { font-weight: var(--menu-font-weight); }
+/* version of Evolution: it is not a link, no hover (bootstrap has a white one) */
+#mainMenu .nav > li > ul > li > span.dropdown-item, #mainMenu .nav > li > ul > li > span.dropdown-item:is(:hover, :focus, :active) { background-color: transparent; color: #999; }
+:is(.dark, .darkness) #mainMenu .nav > li > ul > li > span.dropdown-item, :is(.dark, .darkness) #mainMenu .nav > li > ul > li > span.dropdown-item:is(:hover, :focus, :active) { color: #a9b2bd; }

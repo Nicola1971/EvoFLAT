@@ -2,6 +2,8 @@
   "theme": "EvoFLAT",
   "version": "2.0.0",
   "name": "Modern",
+  "author": "Nicola Lambathakis",
+  "description": "Indigo, soft tabs, rounded corners",
   "settings": {
     "flt_main-color": "#3f51b5",
     "flt_item-tree-color": "#3f51b5",

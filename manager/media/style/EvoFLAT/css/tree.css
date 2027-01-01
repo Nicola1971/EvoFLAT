@@ -52,15 +52,15 @@ div#treeHolder .tab-row .tab.selected:after, div#treeHolder .tab-row .tab.hover:
 .ElementsInTree #tree .eltree, .ElementsInTree #tree .eltree { border-left:3px solid transparent; }
 .ElementsInTree #tree .eltree:hover, .ElementsInTree #tree .eltree.current {border-left:3px solid var(--main-color); }
 #treeRoot .current > span.icon > i.fa { color: var(--item-tree-color);}
-#treeMenu { background: #e6e6e6; border-bottom: 0; }
-.treeframebody { background: #f6f6f6; border-right: 0; }
+#treeMenu { background: var(--tree-menu-bg); border-bottom: 0; }
+.treeframebody { background: var(--tree-bg-color); border-right: 0; }
 #treeHolder .rootNode { font-weight: bold; padding-top: 0px; }
 #treeMenu .treeButton .fa{ line-height: 1.2em; }
 #treeHolder .tab-row .tab.hover:not(.selected) span{color:var(--selected-tabs-color)}
 div#treeHolder .tab-row .tab.selected span{color:var(--selected-tabs-color);}
 /* treeRoot darkness & dark*/
 .darkness #treeMenu, .dark #treeMenu { background-color: rgba(0, 0, 0, 0.2); border-bottom-color: rgba(0, 0, 0, 0.2); border-right-color: #2a2d33 }
-.darkness #treeMenu .treeButton, .dark #treeMenu .treeButton { color: #687b8e!important; }
+.darkness #treeMenu .treeButton, .dark #treeMenu .treeButton { color: var(--darkness-tree-buttons-color)!important; }
 .darkness #treeMenu .treeButton:hover:not(.disabled), .dark #treeMenu .treeButton:hover:not(.disabled)  { background-color: #2d3033; color: #fff!important; }
 .darkness #tree .treeframebody, .darkness .ElementsInTree #tree .treeframebody #treeHolder, 
 .dark #tree .treeframebody, .dark .ElementsInTree #tree .treeframebody #treeHolder

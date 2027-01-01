@@ -2,5 +2,7 @@
   "theme": "EvoFLAT",
   "version": "2.0.0",
   "name": "EvoFLAT classic",
+  "author": "Nicola Lambathakis",
+  "description": "The original look of EvoFLAT",
   "settings": {}
 }

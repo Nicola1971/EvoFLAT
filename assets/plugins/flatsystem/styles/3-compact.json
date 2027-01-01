@@ -2,6 +2,8 @@
   "theme": "EvoFLAT",
   "version": "2.0.0",
   "name": "Compact",
+  "author": "Nicola Lambathakis",
+  "description": "Slate, small menu, essential",
   "settings": {
     "flt_main-color": "#475569",
     "flt_item-tree-color": "#475569",

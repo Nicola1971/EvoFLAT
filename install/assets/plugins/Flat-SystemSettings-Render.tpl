@@ -11,7 +11,7 @@
  * @internal @modx_category Admin
  * @internal @installset base, sample
  * @internal    @disabled 0
- * @lastupdate  31-12-2026
+ * @lastupdate  01-01-2027
  * @documentation Requirements: Evolution CMS 1.4.x CE and PHP 7.4+. Included in the EvoFLAT manager theme
  * @documentation https://github.com/Nicola1971/EvoFLAT/
  * @reportissues https://github.com/Nicola1971/EvoFLAT/issues
@@ -68,7 +68,55 @@ $setVar('darkness-links-color', $css('flt_dark-links-color') !== '' ? $css('flt_
 $setVar('links-hover-color', $css('flt_links-hover-color'));
 $setVar('darkness-links-hover-color', $css('flt_dark-links-hover-color'));
 
-foreach (array('main-font-size' => 'flt_main_font_size', 'main-menu-font-size' => 'flt_menu_font_size') as $name => $key) {
+// a dark value that has not been saved follows the light one
+$light = function ($dark, $key) use ($css) {
+    return $css($dark) !== '' ? $css($dark) : $css($key);
+};
+// darker or lighter shade of a #rgb or #rrggbb color, '' for the other formats
+$shade = function ($color, $factor) {
+    if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color)) {
+        return '';
+    }
+    $hex = strlen($color) === 4 ? preg_replace('/([0-9a-f])/i', '$1$1', substr($color, 1)) : substr($color, 1);
+    $out = '#';
+    foreach (str_split($hex, 2) as $part) {
+        $out .= sprintf('%02x', max(0, min(255, (int)round(hexdec($part) * $factor))));
+    }
+    return $out;
+};
+
+$setVar('menu-text-color', $css('flt_menu-text-color'));
+$setVar('menu-text-hover-color', $css('flt_menu-text-hover-color') !== '' ? $css('flt_menu-text-hover-color') : $css('flt_menu-text-color'));
+$setVar('main-bg-color', $css('flt_main-bg-color'));
+// dark background: panels, striped rows and fields are shades of it
+$darkBg = $css('flt_dark-main-bg-color');
+$setVar('default-grey', $darkBg);
+$setVar('medium-grey', $shade($darkBg, 1.1));
+$setVar('darkness-grey', $shade($darkBg, 0.8));
+$setVar('tree-bg-color', $css('flt_tree-bg-color'));
+$setVar('tree-menu-bg', $shade($css('flt_tree-bg-color'), 0.94));
+$setVar('darkness-sidebar', $css('flt_dark-tree-bg-color'));
+$setVar('darkness-tree-buttons-color', $light('flt_dark-tree-buttons-color', 'flt_tree-buttons-color'));
+$setVar('button-color', $css('flt_button-color'));
+$setVar('button-hover-color', $css('flt_button-hover-color'));
+if ($css('flt_button-hover-color') !== '') {
+    $setVar('button-hover-shade', 'transparent');
+}
+$setVar('widget-header-color', $css('flt_widget-header-color'));
+$setVar('darkness-widget-header-color', $css('flt_dark-widget-header-color'));
+$setVar('widget-title-color', $css('flt_widget-title-color'));
+$setVar('darkness-widget-title-color', $light('flt_dark-widget-title-color', 'flt_widget-title-color'));
+if (in_array($get('flt_widget_title_weight'), array('400', '600', '700'), true)) {
+    $setVar('widget-title-weight', $get('flt_widget_title_weight'));
+}
+if (in_array($get('flt_widget_title_transform'), array('none', 'capitalize', 'lowercase'), true)) {
+    $setVar('widget-title-transform', $get('flt_widget_title_transform'));
+}
+if ($get('flt_widget_line') === 'none') {
+    $setVar('widget-line', '0');
+}
+
+foreach (array('widget-title-size' => 'flt_widget_title_size', 'main-font-size' => 'flt_main_font_size', 'main-menu-font-size' => 'flt_menu_font_size') as $name => $key) {
     if (is_numeric($get($key))) {
         $setVar($name, (float)$get($key) . 'rem');
     }
@@ -76,12 +124,20 @@ foreach (array('main-font-size' => 'flt_main_font_size', 'main-menu-font-size' =
 
 // google font, saved as "Open+Sans:400"
 $importFont = '';
+$weight = function ($key) use ($get) {
+    return in_array($get($key), array('300', '400', '500', '600', '700'), true) ? $get($key) : '';
+};
 $font = preg_replace('/[^a-zA-Z0-9+:,\s]/', '', $get('flt_main_font'));
 if ($font !== '') {
     $family = explode(':', $font);
     $setVar('main-font', "'" . str_replace('+', ' ', $family[0]) . "', sans-serif");
-    $importFont = '<link href="https://fonts.googleapis.com/css?family=' . str_replace(' ', '+', $font) . '" rel="stylesheet">';
+    // all the weights of the interface: the browser downloads only the ones in use
+    $importFont = '<link href="https://fonts.googleapis.com/css?family=' . str_replace(' ', '+', $family[0]) . ':300,400,500,600,700&amp;display=swap" rel="stylesheet">';
 }
+
+// without a choice: the weight saved with the font by the previous versions (Open+Sans:600)
+$setVar('main-font-weight', $weight('flt_main_font_weight') !== '' ? $weight('flt_main_font_weight') : (isset($family[1]) && preg_match('/^[3-7]00$/', $family[1]) ? $family[1] : ''));
+$setVar('menu-font-weight', $weight('flt_menu_font_weight'));
 
 if (is_numeric($get('flt_radius'))) {
     $setVar('radius', max(0, min(1, (float)$get('flt_radius'))) . 'rem');
@@ -92,6 +148,13 @@ if ($get('flt_menu_height') === 'compact') {
 }
 
 $rules = array();
+
+// colors that have no default: without a saved value the theme and the plugins keep their own
+$color = function ($selector, $value, $important = '') use (&$rules) {
+    if ($value !== '') {
+        $rules[] = $selector . ' { color:' . $value . $important . '; }';
+    }
+};
 
 // optional styles, css files of the theme
 $links = array();
@@ -171,6 +234,35 @@ switch ($e->name) {
         $script .= '<script>
 document.addEventListener("load", function(e) {
   if (!e.target || e.target.tagName !== "IFRAME") return;
+  // messages: button to close them, also for the ones added later
+  try {
+    (function(doc) {
+      if (!doc.querySelector("link[href*=\'media/style/EvoFLAT/\']")) return;
+      function add(root) {
+        [].forEach.call(root.querySelectorAll(".alert"), function(alert) {
+          if (alert.matches(".evo-popup, .modx-alert") || alert.querySelector(".close, [data-dismiss], [data-bs-dismiss]")) return;
+          var x = doc.createElement("button");
+          x.type = "button";
+          x.className = "close";
+          x.title = ' . json_encode(isset($GLOBALS['_lang']['close']) ? $GLOBALS['_lang']['close'] : 'Close', JSON_HEX_TAG | JSON_HEX_AMP) . ';
+          x.setAttribute("aria-label", x.title);
+          x.textContent = "\u00d7";
+          x.addEventListener("click", function() {
+            // the help messages are opened again by their icon
+            var help = alert.closest(".element-edit-message.show");
+            if (help) help.classList.remove("show"); else alert.style.display = "none";
+          });
+          alert.appendChild(x);
+        });
+      }
+      add(doc);
+      new e.target.contentWindow.MutationObserver(function(list) {
+        list.forEach(function(change) {
+          [].forEach.call(change.addedNodes, function(node) { if (node.nodeType === 1 && node.parentNode && (node.matches(".alert") || node.querySelector(".alert"))) add(node.parentNode); });
+        });
+      }).observe(doc.body, {childList: true, subtree: true});
+    })(e.target.contentDocument);
+  } catch (err) {}
   try {
     var flt = ' . json_encode(array('head' => $head($frameLinks, array($custom('flt_custom_head_styles'))), 'icons' => (object)$icons), JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) . ',
         doc = e.target.contentDocument, query = e.target.contentWindow.location.search, id = /[?&]id=(\d+)/.exec(query);
@@ -247,6 +339,22 @@ document.addEventListener("load", function(e) {
             $rules[] = '#main .evo-tab-row:not(:has(.tab:not(#evo-tab-home))) { display:none; }';
             $rules[] = '#main .evo-tab-row:not(:has(.tab:not(#evo-tab-home))) ~ .evo-tab-page { top:0; }';
         }
+        // colors of the tree
+        $color('body:not(.dark):not(.darkness) #treeMenu .treeButton', $css('flt_tree-buttons-color'), '!important');
+        // background: the ElementsInTree plugin has its own, in the page
+        foreach (array('flt_tree-bg-color' => 'body:not(.dark):not(.darkness).ElementsInTree', 'flt_dark-tree-bg-color' => 'html body:is(.dark, .darkness).ElementsInTree') as $key => $body) {
+            if ($css($key) !== '') {
+                $rules[] = $body . ' #tree .treeframebody, ' . $body . ' #tree #treeHolder .tab-page, ' . $body . ' #tree #treeHolder .tab-row .tab.selected { background-color:' . $css($key) . '!important; }';
+            }
+        }
+        $color('.treeframebody #treeHolder .tab-row h2.tab span i.fa', $css('flt_tree-tabs-color'), '!important');
+        $color(':is(.dark, .darkness) .treeframebody #treeHolder .tab-row h2.tab span i.fa', $light('flt_dark-tree-tabs-color', 'flt_tree-tabs-color'), '!important');
+        // the rows under the mouse stay a shade of the background of the tree
+        if ($css('flt_dark-tree-bg-color') !== '' || $darkBg !== '') {
+            $base = $css('flt_dark-tree-bg-color') !== '' ? $css('flt_dark-tree-bg-color') : '#202329';
+            $over = $shade($base, 1.3);
+            $rules[] = '#tree { --default-grey:' . ($over !== '' ? $over : $base) . '; }';
+        }
         // buttons of the tree toolbar
         foreach (array('images' => 'openimages', 'files' => 'openfiles', 'elements' => 'openelements') as $button => $id) {
             if ($get('flt_tree_' . $button) === '0') {
@@ -312,6 +420,12 @@ document.addEventListener("DOMContentLoaded", function() {
         break;
 
     case 'OnManagerMainFrameHeaderHTMLBlock':
+        // colors of the welcome buttons
+        $icon = '.widgets .card .wm_buttons .wm_button a';
+        $color($icon . ' .fa', $css('flt_welcome-icons-color'));
+        $color($icon . ':hover .fa', $css('flt_welcome-icons-hover-color'));
+        $color('.darkness ' . $icon . ' .fa', $light('flt_dark-welcome-icons-color', 'flt_welcome-icons-color'));
+        $color('.darkness ' . $icon . ':hover .fa', $light('flt_dark-welcome-icons-hover-color', 'flt_welcome-icons-hover-color'));
         $rules[] = $custom('flt_custom_head_styles');
         break;
 
@@ -321,6 +435,7 @@ document.addEventListener("DOMContentLoaded", function() {
             $setVar('loginbox-opacity', (string)max(0, min(1, (float)$opacity)));
         }
         $darkLogo = $get('login_form_style') === 'light';
+        $loginText = 'body .loginbox label, body .loginbox.loginbox-light label.text-muted, body .loginbox form a, body .loginbox.loginbox-light form a, body .loginbox.loginbox-light label#FMP-email_label, body .loginbox label#FMP-email_label, body .loginbox .FMP-message:not(.error), body a#ForgotManagerPassword-show_form';
         // login box in the color of the theme. Neutral: black or white, as chosen in the settings of Evolution
         if ($get('flt_loginbox_style') !== 'neutral') {
             $box = $css('flt_loginbox-color') !== '' ? $css('flt_loginbox-color') : $mainColor;
@@ -337,9 +452,11 @@ document.addEventListener("DOMContentLoaded", function() {
             if ($box !== '') {
                 $rules[] = 'body .loginbox.loginbox-light, body .loginbox.loginbox-dark { background-color:' . $box . '; }';
                 $darkLogo = $text !== '#fff';
-                $rules[] = 'body .loginbox label, body .loginbox.loginbox-light label.text-muted, body .loginbox form a, body .loginbox.loginbox-light form a, body .loginbox.loginbox-light label#FMP-email_label, body .loginbox label#FMP-email_label, body .loginbox .FMP-message:not(.error), body a#ForgotManagerPassword-show_form { color:' . $text . '!important; }';
+                $text = $css('flt_login-text-color') !== '' ? '' : $text;
+                $rules[] = $text === '' ? '' : $loginText . ' { color:' . $text . '!important; }';
             }
         }
+        $color($loginText, $css('flt_login-text-color'), '!important');
         // the EVO logo has a white text: on a light box the one with the dark text. A custom logo is not touched
         if ($darkLogo && $get('login_logo') === '') {
             $rules[] = 'body .loginbox #logo { content:url("media/style/EvoFLAT/images/misc/login-logo.png"); }';
@@ -350,7 +467,10 @@ document.addEventListener("DOMContentLoaded", function() {
         if (is_numeric($get('flt_login_logo_size'))) {
             $rules[] = '.form-group--logo #logo { max-width:' . max(10, min(100, (int)$get('flt_login_logo_size'))) . '%; }';
         }
-        if ($get('flt_show_login_bg') === '0') {
+        $page = $css('flt_login-bg-color');
+        if ($page !== '') {
+            $rules[] = 'body, body.lightness, body.light, body.dark, body.darkness { background:' . $page . '!important; }';
+        } elseif ($get('flt_show_login_bg') === '0') {
             $rules[] = 'body, body.lightness, body.light, body.dark, body.darkness { background-image:none!important; }';
         }
         $rules[] = $custom('flt_custom_login_styles');

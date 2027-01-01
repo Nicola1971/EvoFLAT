@@ -42,6 +42,6 @@
 to { transform: rotate(360deg) }
 }
 /* darkness */
-#main { background-color: #FAFAFA }
+#main { background-color: var(--main-bg-color) }
 .darkness #main { background-color: var(--default-grey) }
 .darkness #mainloader { background-color: rgba(0, 0, 0, 0.25); }

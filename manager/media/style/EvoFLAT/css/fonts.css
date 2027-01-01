@@ -5,7 +5,7 @@ html { font-size: 16px; }
 @media (max-width: 400px) {
 html { font-size: 16px; }
 }
-body { font-weight: normal; font-style: normal; font-size: var(--main-font-size, 0.8125rem); line-height: 1.5; font-family: var(--main-font, sans-serif); -webkit-font-smoothing: subpixel-antialiased }
+body { font-weight: var(--main-font-weight); font-style: normal; font-size: var(--main-font-size, 0.8125rem); line-height: 1.5; font-family: var(--main-font, sans-serif); -webkit-font-smoothing: subpixel-antialiased }
 /* For Arabic Font */
 html[lang="ar"] body, html[lang="ary"] body, html[lang="azb"] body, html[lang="fa-IR"] body, html[lang="haz"] body, html[lang="ps"] body, html[lang="ur"] body { font-family: Tahoma, Arial, sans-serif; }
 /* For Chinese Font */
@@ -26,7 +26,7 @@ html[lang="ko-KR"] body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "
 html[lang="th"] body { font-family: "Sukhumvit Set", "Helvetica Neue", Helvetica, Arial, sans-serif; }
 /* For Arabic Font */
 html[lang="fa"] body { font-family: Tahoma, Arial, sans-serif; }
-body { background-color: #fafafa; color: #444; }
+body { background-color: var(--main-bg-color); color: #444; }
 body.drag *, body.drag::after { cursor: grabbing !important; cursor: -moz-grabbing !important; cursor: -webkit-grabbing !important; cursor: -moz-grab !important; -moz-user-select: none !important; -webkit-user-select: none !important; user-select: none !important }
 body.drag::after { bottom: 0; content: ""; left: 0; position: fixed; right: 0; top: 0; z-index: 999 }
 body, ul, li { padding: 0; margin: 0; }
@@ -68,8 +68,10 @@ a:not([href]):not([tabindex]):focus { outline: 0 }
 .text-underline { text-decoration: underline !important }
 a.text-underline:hover { text-decoration: none !important }
 a.text-muted:focus, a.text-muted:hover { color: #4b5257 !important }
-.text-primary { color: #0275d8 !important }
-a.text-primary:focus, a.text-primary:hover { color: #025aa5 !important }
+.text-primary { color: var(--links-color) !important }
+a.text-primary:focus, a.text-primary:hover { color: var(--links-hover-color) !important }
+.darkness .text-primary { color: var(--darkness-links-color) !important }
+.darkness a.text-primary:focus, .darkness a.text-primary:hover { color: var(--darkness-links-hover-color) !important }
 .text-success { color: #5cb85c !important }
 a.text-success:focus, a.text-success:hover { color: #449d44 !important }
 .text-info { color: #5bc0de !important }

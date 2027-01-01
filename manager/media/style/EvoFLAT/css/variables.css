@@ -6,6 +6,7 @@ html {
   --main-color: #0e80cb;
   --main-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --main-font-size: 0.8125rem;
+  --main-font-weight: 400;
   --darkness-sidebar: #202329;
 /* dark theme: main background, striped rows, panels, floating menus */
   --default-grey: #282c34;
@@ -14,13 +15,21 @@ html {
   --darkness-dropdown: #343942;
   --darkness-dropdown-txt: #dfe3e8;
   --darkness-txt: #a9b5c0;
+/* page background, light themes */
+  --main-bg-color: #fafafa;
 /* rounded corners */
   --radius: 0.25rem;
 /* menu */
   --main-menu-color: #0e80cb;
   --main-menu-font-size: 0.9rem;
+  --menu-font-weight: 400;
   --menu-height: 2.8rem;
-/* tree */
+  --menu-text-color: #f4f4f4;
+  --menu-text-hover-color: #ffffff;
+/* tree: background, toolbar, buttons, items */
+  --tree-bg-color: #f6f6f6;
+  --tree-menu-bg: #e6e6e6;
+  --darkness-tree-buttons-color: #687b8e;
   --item-tree-color: #0275d8;
   --darkness-item-tree-color: #1792fd;
 /* tabs */
@@ -30,6 +39,14 @@ html {
   --darkness-selected-tabs-txt-color: #fff;
 /* icons of the page titles: the light one follows --main-color unless --title-icon-color is set */
   --darkness-title-icon-color: #ffffff;
+/* dashboard: titles of the widgets */
+  --widget-header-color: #ffffff;
+  --widget-title-color: #616a73;
+  --darkness-widget-title-color: #fafafa;
+  --widget-title-size: 0.675rem;
+  --widget-title-weight: 900;
+  --widget-title-transform: uppercase;
+  --widget-line: 1px;
 /* links */
   --links-color: #0275d8;
   --links-hover-color: #014c8c;

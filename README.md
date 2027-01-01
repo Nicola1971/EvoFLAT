@@ -27,14 +27,27 @@ Then select **EvoFLAT** as manager theme in System Settings > Interface & Editor
 
 System Settings > **EvoFlat Theme**:
 
-- **Colors**: Change FLAT theme colors (main color, menu, tabs, title icons, tree links..). The panel shows the theme default next to each color: leave a color empty to use it
-- **Presets**: ready-made color sets (EvoFLAT, Emerald, Indigo, Purple, Crimson, Orange, Slate)
-- **Variants**: ready-made looks (EvoFLAT classic, Modern, Compact, Default style) and your own (json files in `assets/evoflat/`), with export and import of all the settings
-- **Style**: selected tab (colored block, line, soft, bordered), menu height, icons and borders, title icons, colored or simple action buttons, rounded corners, dashboard tab, buttons of the tree toolbar, theme mode button in the tree or in the main menu, automatic light/dark mode following the operating system
-- **Icon set**: Font Awesome, [Tabler Icons](https://tabler.io/icons) or [Bootstrap Icons](https://icons.getbootstrap.com), included in the theme
-- **Fonts**: Change default font to google fonts and change font size
-- **Logo & Login**: EVO or custom header logo (wide, square, with a version for the light menu), login logo and its size, login background, login box color and opacity
-- **Custom Styles**: 	Add your custom styles to change EvoFlat Manager appearance
+- **General**: ready-made color sets, main color, font with its weight and size, icon set, rounded corners, automatic light/dark mode, preloader
+- **Menu**: background, text and hover colors, height, text size and weight, icons, borders, light/dark button, EVO or custom logo
+- **Pages**: light and dark background, links, selected tab, title icons and primary buttons; style of tabs, title icons and action buttons
+- **Tree**: light and dark background, resources, toolbar buttons, icons of the ElementsInTree tabs; buttons of the toolbar
+- **Dashboard**: widget titles (background, text, size, weight, case, line), icons of the welcome buttons, dashboard tab
+- **Login**: page color or background image, login box color, text and opacity, logo and its size
+- **CSS**: custom styles of the manager and of the login page, saved in the database
+- **Variants**: complete looks in one click, see below
+
+Every color shows its default: leave it empty to use it. Light and dark modes have their own colors.
+
+## Variants
+
+A variant is a small json file with all the settings of the panel. EvoFLAT classic, Modern, Compact and Default style are included.
+
+- **Create**: set the panel as you like, write a name (author and description are optional) and add it to your variants or download the file
+- **Update**: after a change the list shows *Name (customized)*. **Update** saves the changes in your variant, choosing its name again goes back to the saved one
+- **Share**: the file works in any site with EvoFLAT. Logos are left out unless you include them
+- **Install**: import the file in the Variants tab, or copy it to `assets/evoflat/`: it appears in the list. An extra can install a variant by putting its file in that folder
+
+Updates of the theme do not change the files in `assets/evoflat/`.
 
 The panel is in English and Italian. To add a language, copy `assets/plugins/flatsystem/lang/en.php` (`de`, `es`, `fr`, `nl`, `ru` or `uk`) and translate it.
 

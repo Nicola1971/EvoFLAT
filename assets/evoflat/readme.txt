@@ -1,3 +1,4 @@
-Copy here the .json files exported from the Variants tab of EvoFLAT.
-They are listed in "Choose a variant" with the text of their "name" field.
+Personal variants of EvoFLAT, one .json file each.
+The Variants tab saves them here. You can also copy here a file exported from another site:
+it is listed in "Choose a variant" with the text of its "name" field.
 Updates of the theme and of the plugin do not change your files.
