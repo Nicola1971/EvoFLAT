@@ -1,0 +1,19 @@
+@import "../common/bootstrap/css/bootstrap.min.css?v=4.3.1";
+@import "../common/font-awesome/css/font-awesome.min.css?v=5.10.2";
+@import "css/variables.css?v=2.0.0";
+@import "css/fonts.css?v=2.0.0";
+@import "css/forms.css?v=2.0.0";
+@import "css/custom.css?v=2.0.0";
+@import "css/tabpane.css?v=2.0.0";
+@import "css/contextmenu.css?v=2.0.0";
+@import "css/main.css?v=2.0.0";
+@import "css/radius.css?v=2.0.0";
+@import "css/scrollbars.css?v=2.0.0";
+
+/* main frame only */
+html { --darkness-sidebar: #0e80cb; }
+
+/*login*/
+body.login-page{background-color: var(--main-color);}
+body.darkness.login-page{background-color: var(--main-color);}
+

@@ -1,0 +1,18 @@
+{
+  "theme": "EvoFLAT",
+  "version": "2.0.0",
+  "name": "EvoFLAT classic",
+  "author": "Nicola Lambathakis",
+  "description": "The look of EvoFLAT 1.x: round title icons, full color buttons, menu with lines",
+  "settings": {
+    "flt_dark-item-tree-color": "#1792fd",
+    "flt_dark-links-color": "#1792fd",
+    "flt_dark-links-hover-color": "#4dabfd",
+    "flt_title_icon": "circle",
+    "flt_buttons_style": "colored",
+    "flt_menu_borders": "visible",
+    "flt_menu_shadow": "none",
+    "flt_frame_lines": "none",
+    "flt_widget_title_weight": "900"
+  }
+}

@@ -1,0 +1,18 @@
+/* EvoFLAT: every action keeps its color, light. Full color under the mouse */
+html body #actions { background: color-mix(in srgb, var(--main-bg-color) 82%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html body.darkness #actions { background: color-mix(in srgb, var(--default-grey) 82%, transparent); }
+html body #actions .btn-group .btn, html body #actions .btn-group .form-control { height: 2.5em; line-height: 1.45; }
+html body #actions .btn-group .plus { margin-top: -2.5em; }
+html body #actions#actions .btn-group a[id^=Button].btn.btn-secondary { margin-left: 0.3rem !important; border-color: transparent !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button6.btn.btn-secondary { color: #1f6fb2 !important; background: color-mix(in srgb, #1f6fb2 11%, #fff) !important; }
+html body.darkness #actions#actions .btn-group a[id^=Button]#Button6.btn.btn-secondary { color: #7cb8ea !important; background: color-mix(in srgb, #7cb8ea 16%, var(--darkness-grey)) !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button6.btn.btn-secondary:hover, html body.darkness #actions#actions .btn-group a[id^=Button]#Button6.btn.btn-secondary:hover { color: #fff !important; background: #1f6fb2 !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button3.btn.btn-secondary { color: #c9402a !important; background: color-mix(in srgb, #c9402a 11%, #fff) !important; }
+html body.darkness #actions#actions .btn-group a[id^=Button]#Button3.btn.btn-secondary { color: #f2937f !important; background: color-mix(in srgb, #f2937f 16%, var(--darkness-grey)) !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button3.btn.btn-secondary:hover, html body.darkness #actions#actions .btn-group a[id^=Button]#Button3.btn.btn-secondary:hover { color: #fff !important; background: #c9402a !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button5.btn.btn-secondary { color: #a86a05 !important; background: color-mix(in srgb, #a86a05 11%, #fff) !important; }
+html body.darkness #actions#actions .btn-group a[id^=Button]#Button5.btn.btn-secondary { color: #edb95e !important; background: color-mix(in srgb, #edb95e 16%, var(--darkness-grey)) !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button5.btn.btn-secondary:hover, html body.darkness #actions#actions .btn-group a[id^=Button]#Button5.btn.btn-secondary:hover { color: #fff !important; background: #a86a05 !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button4.btn.btn-secondary { color: #4a5563 !important; background: color-mix(in srgb, #4a5563 11%, #fff) !important; }
+html body.darkness #actions#actions .btn-group a[id^=Button]#Button4.btn.btn-secondary { color: #c3ccd6 !important; background: color-mix(in srgb, #c3ccd6 16%, var(--darkness-grey)) !important; }
+html body #actions#actions .btn-group a[id^=Button]#Button4.btn.btn-secondary:hover, html body.darkness #actions#actions .btn-group a[id^=Button]#Button4.btn.btn-secondary:hover { color: #fff !important; background: #4a5563 !important; }

@@ -1,0 +1,20 @@
+/* [ SCROLLBARS ] thin and rounded, light or dark as the area they are in */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 0.8rem; height: 0.8rem; background-color: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background-color: transparent; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb { min-height: 2rem; min-width: 2rem; border: 0.2rem solid transparent; border-radius: 0.5rem; background-color: rgba(0, 0, 0, .2); background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, .38); }
+  body::-webkit-scrollbar { background-color: var(--main-bg-color); }
+  body.darkness::-webkit-scrollbar { background-color: var(--default-grey); }
+  .darkness::-webkit-scrollbar-thumb, .darkness *::-webkit-scrollbar-thumb, .dark #tree *::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, .15); }
+  .darkness::-webkit-scrollbar-thumb:hover, .darkness *::-webkit-scrollbar-thumb:hover, .dark #tree *::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, .3); }
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #c6c9cd var(--main-bg-color); }
+  html:has(body.darkness) { scrollbar-color: #4b515c var(--default-grey); }
+  * { scrollbar-width: thin; }
+  body * { scrollbar-color: #c6c9cd transparent; }
+  .darkness *, .dark #tree * { scrollbar-color: #4b515c transparent; }
+}

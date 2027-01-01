@@ -1,0 +1,24 @@
+{
+  "theme": "EvoFLAT",
+  "version": "2.0.0",
+  "name": "Compact",
+  "author": "Nicola Lambathakis",
+  "description": "Slate, small menu, essential",
+  "settings": {
+    "flt_main-color": "#475569",
+    "flt_item-tree-color": "#475569",
+    "flt_links-color": "#475569",
+    "flt_dark-item-tree-color": "#94a3b8",
+    "flt_dark-links-color": "#94a3b8",
+    "flt_links-hover-color": "#27313f",
+    "flt_dark-links-hover-color": "#c3ccd9",
+    "flt_tabs_style": "soft",
+    "flt_buttons_style": "simple",
+    "flt_icon_set": "bootstrap",
+    "flt_menu_height": "compact",
+    "flt_main_font_size": "0.775",
+    "flt_menu_font_size": "0.85",
+    "flt_theme_button": "menu",
+    "flt_title_icon": "plain"
+  }
+}
