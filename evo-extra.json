@@ -4,7 +4,7 @@
   "element_type": "plugin",
   "name_in_evo": "EvoFLAT",
   "category": "Manager Themes",
-  "description": "Customizable manager theme for Evolution CMS 1.4.x CE with control panel: colors, icons, logo, fonts, dark mode, variants to share",
+  "description": "Customizable manager theme for Evolution CMS 1.4.x CE and 3.1.x CE with control panel: colors, icons, logo, fonts, dark mode, variants to share",
   "author": "Nicola1971",
   "image": "assets/plugins/evoflat/thumb.webp"
 }

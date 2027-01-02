@@ -1,0 +1,41 @@
+/* pages and elements that only Evolution CMS 3.1 has */
+
+/* [ MENU ] */
+#mainMenu .nav li.item-group > * { padding: 0 0.75rem; }
+#mainMenu .nav .fa.site-status { position: absolute; left: 50%; top: 0.25rem; min-width: 0; font-size: 0.75rem; line-height: 1; color: #ffc107; }
+
+/* [ USERS ] */
+#webUserPane #tv_body table, #webUserPane .tmplvars table, #webUserPane [id*="table-"] { width: 100%; }
+#webUserPane .tab-page > table > tr > td:first-child, #webUserPane .tab-page > table > tbody > tr > td:first-child, #webUserPane .tab-page .tmplvars > table > tbody > tr > td:first-child { width: 200px; }
+#webUserPane .tab-page > table > tr > td:last-child, #webUserPane .tab-page .tmplvars > table > tbody > tr > td:last-child { width: inherit !important; }
+:is(#webUserPane, #documentPane) .tab-page > table > tbody > tr > td:first-child > .warning { display: inline-block; width: calc(100% - 1.1rem); }
+#webUserPane .tab-page > table > tbody > tr > td:first-child > [data-tooltip] { margin-top: 0.3rem; vertical-align: top; }
+@media (max-width: 567px) {
+#webUserPane #tabGeneral > table > tbody > tr > td, #webUserPane #tabGeneral .tmplvars > table > tbody > tr > td, #webUserPane #tabSettings > table > tbody > tr > td, #settingsPane > .tab-page > table > tbody > tr > td, #settingsPane > .tab-page > table > tbody > tr > th { display: block !important; width: 100% !important; }
+#settingsPane > .tab-page > table > tbody > tr > th { border-bottom-width: 0; }
+}
+
+/* [ ELEMENTS ] the icons are in the page, not in the css */
+.panel-title > a::before { display: none; }
+.panel-title > a > i::before { content: "\f107"; }
+.panel-title > a.collapsed > i::before { content: "\f105"; }
+a.man_el_name:before { display: none; }
+#categories_list { padding-left: 0; }
+#categories_list li { list-style: none; margin-left: -21px; }
+#categories_list li strong:before { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: normal; color: #5b6f7a; padding: 0 5px; content: "\f105"; }
+div#tabCategory.tab-page ul li ul li { padding-top: 7px; padding-bottom: 7px; }
+.btnCell { width: 6em; }
+
+/* [ FIELDS ] */
+select[name=context]:not(.unstyled), input[name=dob], input[name=blockeduntil], input[name=blockedafter] { width: auto !important; vertical-align: middle; }
+select[name=context] + input[type=submit] { float: none; margin: 0; }
+#webUserPane input[name^=tv]:not([class*=mtv]) + input[type=button], input[name=ta].inputBox + input[type=button], input[name=ta].inputBox + .CodeMirror + input[type=button] { z-index: 5; float: right; margin-top: -2.30769em; width: auto !important; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+#settingsPane select[size="1"]:not(.flt-select) { width: 50%; }
+#settingsPane select[name=default_template] { width: 50% !important; }
+input[type=checkbox]:disabled, input[type=radio]:disabled, .btn:disabled, input[type=button]:disabled { background-color: #e9ecef !important; border-color: #d4d4d4 !important; box-shadow: none !important; pointer-events: none; }
+.form-control:disabled, .form-control[readonly] { pointer-events: none; }
+.darkness .form-control:disabled, .darkness .form-control[readonly], .darkness input[type=checkbox]:disabled, .darkness input[type=radio]:disabled, .darkness .btn:disabled, .darkness input[type=button]:disabled { background-color: var(--default-grey) !important; border-color: #414449 !important; }
+
+/* [ TABS ] elements and roles: the title is a link */
+.tab-row .tab a, .tab-row .tab a:hover, .tab-row .tab a:focus, .darkness .tab-row .tab a, .darkness .tab-row .tab a:hover, .darkness .tab-row .tab a:focus { color: inherit; text-decoration: none; }
+.tab-row .tab a > .fa { margin-right: 0.5em; }

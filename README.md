@@ -1,12 +1,12 @@
 # EvoFLAT
 
-An advanced, customizable Manager Theme for Evolution CMS 1.4.x CE, based on the [MODxFLAT manager theme](https://github.com/Nicola1971/MODxFLAT).
+An advanced, customizable Manager Theme for Evolution CMS 1.4.x CE and 3.1.x CE, based on the [MODxFLAT manager theme](https://github.com/Nicola1971/MODxFLAT).
 
 ![flat-dark-side](https://user-images.githubusercontent.com/7342798/33321657-bd4d920e-d446-11e7-9221-6d6bd7ae531c.png)
 
 ## Requirements
 
-- Evolution CMS 1.4.38 CE or later (1.4.x branch, not 3.x)
+- Evolution CMS 1.4.38 CE or later (1.4.x branch) or 3.1.32 CE or later (3.1.x branch). The package is the same: the plugin installs the files for your version
 - PHP 7.4 or later, PHP 8 supported
 - The `default` manager theme must stay in `manager/media/style/default`
 

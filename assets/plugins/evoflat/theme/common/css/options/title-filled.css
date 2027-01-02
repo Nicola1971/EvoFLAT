@@ -1,0 +1,3 @@
+/* option: filled circle */
+h1 :is(.fa, .fas, .far, .fab):not(.help) { color: #fff; background-color: var(--title-icon-color, var(--main-color)); }
+.darkness h1 :is(.fa, .fas, .far, .fab):not(.help) { color: var(--darkness-grey); background-color: var(--darkness-title-icon-color); }

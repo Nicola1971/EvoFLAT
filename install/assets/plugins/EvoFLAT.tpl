@@ -13,7 +13,7 @@
  * @internal @installset base, sample
  * @internal    @disabled 0
  * @lastupdate  01-01-2027
- * @documentation Requirements: Evolution CMS 1.4.x CE and PHP 7.4+
+ * @documentation Requirements: Evolution CMS 1.4.x CE or 3.1.x CE and PHP 7.4+
  * @documentation https://github.com/Nicola1971/EvoFLAT/
  * @reportissues https://github.com/Nicola1971/EvoFLAT/issues
  */
@@ -45,6 +45,8 @@ switch ($event) {
         $modx->event->output(include $dir . 'panel.php');
         break;
     case 'OnManagerPageInit':
+        include_once $dir . 'deploy.php';
+        evoflat_css($modx);
         if (isset($_POST['flt_variant'])) {
             include $dir . 'variants.php';
         }

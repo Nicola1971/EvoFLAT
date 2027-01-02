@@ -1,4 +1,6 @@
 /* EvoFLAT control panel */
+/* Evolution 3 has no .sectionBody around the page, which gives this space to the cells in Evolution 1.4 */
+.themeSettings td { padding: 0.15rem 0.25rem; vertical-align: top; }
 table.themeSettings { width: 98%; margin: 0 auto 0.5rem; }
 #tab-pane-1 > .tab-page { padding-top: 1.5rem; }
 .flt-note { display: inline-block; vertical-align: middle; margin-left: 0.75rem; font-size: 0.75rem; color: #888; }

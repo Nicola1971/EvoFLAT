@@ -1,0 +1,58 @@
+/* option: menu on the left with icons and text on the same row. Under 1200px it is the narrow one */
+@media (min-width: 1200px) {
+.navbar-left-wide { --menu-side-width: 13.5rem; --menu-row: calc(var(--menu-height) * 0.875); }
+.navbar-left-wide #mainMenu { width: var(--menu-side-width); }
+/* the tree starts where the menu ends */
+.navbar-left-wide #tree { padding-left: 0; margin-left: var(--menu-side-width); }
+.navbar-left-wide #main { margin-left: var(--menu-side-width); }
+.navbar-left-wide #resizer { margin-left: calc(var(--menu-side-width) - 1px); }
+.navbar-left-wide.sidebar-closed #main { left: 0 !important; }
+/* top: logo and button of the tree */
+.navbar-left-wide #mainMenu #nav.nav > #bars { position: absolute !important; z-index: 2; right: 0; top: 0; width: 3rem; }
+.navbar-left-wide #mainMenu #nav.nav > #bars > a { height: var(--menu-height); padding: 0; }
+.navbar-left-wide #mainMenu #nav > #site { position: relative; padding-top: calc(var(--menu-height) + 0.5rem); }
+.navbar-left:where(.navbar-left-wide) #mainMenu #nav #site::before { display: block; }
+#mainMenu:where(.navbar-left-wide *) #nav #site::before, .lightness:where(.navbar-left-wide) #mainMenu #nav #site::before { left: 0.875rem; height: var(--menu-height); }
+.navbar-left-wide #mainMenu #nav #site a::before { display: none; }
+/* items */
+.navbar-left-wide #mainMenu #nav > li { position: relative; }
+.navbar-left-wide #mainMenu #nav > li:not(#bars) > a, .navbar-left-wide #mainMenu #nav > li:not(#bars) > a:not(:has(.menu-item-text)) { display: flex; align-items: center; height: var(--menu-row); padding: 0 0.75rem 0 1rem; font-size: var(--main-menu-font-size); line-height: 1.2em; text-align: left; white-space: nowrap; }
+.navbar-left-wide #mainMenu #nav > li:not(#bars) > a > :is(.fa, .fas, .far, .fab), .navbar-left-wide #mainMenu #nav #site > a > i { display: block; flex: none; width: 1.5rem; margin: 0 0.625rem 0 0; font-size: 1rem; line-height: 1; text-align: center; opacity: 0.85; }
+.navbar-left-wide #mainMenu #nav > li > a > .menu-item-text, .navbar-left-wide #mainMenu #nav #site a .menu-item-text { flex: 1 1 auto; padding: 0; font-size: inherit; line-height: inherit; }
+.navbar-left-wide #mainMenu #nav > li.dropdown > a::after { content: ""; display: block; flex: none; width: 0.375rem; height: 0.375rem; margin-left: auto; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: 0.55; }
+/* dropdowns: next to their item */
+.navbar-left-wide #mainMenu .nav > li { position: static !important; }
+.navbar-left-wide #mainMenu #nav > #site { position: relative !important; }
+.navbar-left-wide #mainMenu .nav > li > ul, .navbar-left-wide #mainMenu #settings.nav > li > ul { left: var(--menu-side-width); }
+.navbar-left-wide #mainMenu .nav > li > .sub-menu { margin-left: var(--menu-side-width); }
+/* search: always open. Under it the other buttons, on one row */
+.navbar-left-wide #mainMenu #settings { display: flex; flex-wrap: wrap; margin: 0.75rem 1rem 0; padding-top: 0.75rem; }
+.navbar-left-wide #mainMenu #settings > li#searchform { position: relative !important; flex: 0 0 100%; margin-bottom: 0.5rem; }
+.navbar-left-wide #mainMenu #settings > li#searchform label { position: absolute; z-index: 10; left: 0; top: 0; width: 2.25rem; height: 2.125rem; display: flex; align-items: center; justify-content: center; }
+.navbar-left-wide #mainMenu #settings > li#searchform label:hover { background: none; }
+.navbar-left-wide #mainMenu #settings > li#searchform label :is(.fa, .fas, .far, .fab) { font-size: 0.875rem; line-height: 1; }
+.navbar-left-wide #mainMenu #searchform input, .navbar-left-wide #mainMenu #searchform input:focus { position: static; display: block; width: 100%; max-width: 100%; height: 2.125rem; min-height: 0; margin: 0; padding: 0 0.5rem 0 2.25rem; opacity: 1; font-size: 0.8125rem; color: inherit; background: rgba(255, 255, 255, .1); border: 1px solid transparent; border-radius: var(--radius); box-shadow: none; }
+.navbar-left-wide #mainMenu #searchform { color: var(--menu-text-color); }
+.navbar-left-wide #mainMenu #searchform input:focus { border-color: rgba(255, 255, 255, .5); }
+.navbar-left-wide #mainMenu #settings > li:not(#searchform, #account, #system) { flex: 0 0 auto; width: auto; min-width: 2.5rem; clear: none; }
+.navbar-left-wide #mainMenu #settings > li:not(#searchform, #account, #system) > a { height: 2.25rem; line-height: 2.25rem; border-radius: var(--radius); }
+.navbar-left-wide #mainMenu #settings > li:not(#searchform, #account, #system) :is(.fa, .fas, .far, .fab) { font-size: 1rem; line-height: 2.25rem; }
+/* bottom: user and system */
+.navbar-left-wide #mainMenu #settings.nav > #account, .navbar-left-wide #mainMenu #settings.nav > #system { position: absolute !important; bottom: 0; height: 3rem; border-top: 1px solid rgba(255, 255, 255, .15); }
+.navbar-left-wide #mainMenu #settings.nav > #account { left: 0; width: calc(var(--menu-side-width) - 3rem); }
+.navbar-left-wide #mainMenu #settings.nav > #system { left: auto; right: 0; width: 3rem; }
+.navbar-left-wide #mainMenu #settings.nav > :is(#account, #system) > a { display: flex; align-items: center; height: 100%; padding: 0; justify-content: center; }
+.navbar-left-wide #mainMenu #settings.nav > #account > a { flex-direction: row-reverse; justify-content: flex-end; padding: 0 1rem; }
+.navbar-left-wide #mainMenu #settings .username { padding: 0; font-size: var(--main-menu-font-size); line-height: 1.2em; }
+.navbar-left-wide #mainMenu #settings #account > a > :is(.icon, i) { flex: none; width: 1.5rem; height: auto; margin: 0 0.625rem 0 0; line-height: 1; font-size: 1.25rem; }
+.navbar-left-wide #mainMenu #settings #account > a > .icon.photo { width: 1.75rem; height: 1.75rem; }
+.navbar-left-wide #mainMenu #settings #account > a > .icon :is(.fa, .fas, .far, .fab) { margin: 0; font-size: 1.25rem; line-height: 1; }
+.navbar-left-wide #mainMenu #settings #system > a > i { margin: 0; line-height: 1; }
+.navbar-left-wide #mainMenu #settings.nav > #account > ul { left: var(--menu-side-width); bottom: 0; }
+.navbar-left-wide #mainMenu #settings.nav > #system > ul { left: 100%; bottom: 0; }
+/* light grey menu */
+.navbar-left-wide.lightness #mainMenu #searchform { color: #464646; }
+.navbar-left-wide.lightness #mainMenu #searchform input { background: rgba(0, 0, 0, .06); color: #464646; }
+.navbar-left-wide.lightness #mainMenu #searchform input:focus { background: #fff; border-color: rgba(0, 0, 0, .25); }
+.navbar-left-wide.lightness #mainMenu #settings.nav > :is(#account, #system) { border-top-color: rgba(0, 0, 0, .1); }
+}

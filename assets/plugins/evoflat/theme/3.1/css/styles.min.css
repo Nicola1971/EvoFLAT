@@ -1,0 +1,3 @@
+/* The pages of the manager load this file. If it is missing Evolution writes it from a fixed list of css, without the ones added by
+   EvoFLAT (variables, tables, corners...): the plugin puts it back. It only loads the css of the theme */
+@import "../style.css?v=2.0.0b6";

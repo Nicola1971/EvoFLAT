@@ -3,6 +3,12 @@ jQuery(document).ready(function ($) {
     var text = fltPanel.text, variants = fltPanel.variants;
     var logoKeys = ['flt_nav_logo', 'flt_custom_logo', 'flt_custom_logo_light', 'flt_nav_logo_width', 'flt_login_logo_size'];
 
+    // the color picker of Evolution writes tags like <span />, which jQuery 3.5 and later (Evolution 3) no longer closes
+    var prefilter = $.htmlPrefilter;
+    if (prefilter) {
+        $.htmlPrefilter = function (html) { return prefilter.call($, html).replace(/<(span|div)\b([^<>]*)\/>/gi, '<$1$2></$1>'); };
+    }
+
     // [ Fields ]
     $('.setting_color').spectrum({
         containerClassName: 'bgmPicker',
@@ -326,6 +332,8 @@ jQuery(document).ready(function ($) {
     }
     function post(data, done) {
         data.token = fltPanel.token;
+        // Evolution 3 refuses the requests without the token of its forms
+        data._token = $('input[name=_token]').first().val() || '';
         $.ajax({url: 'index.php?a=17', type: 'POST', data: data, dataType: 'json'}).done(done).fail(function () { done({ok: false, error: 'write'}); });
     }
     // save in the personal variants. done(variant) after the list has been updated

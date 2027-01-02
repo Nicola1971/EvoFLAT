@@ -40,6 +40,18 @@ function evoflat_files($line)
             }
         }
     }
+    // templates of Evolution 3 that the theme does not change: always the ones of the installed version
+    if ($line === '3.1') {
+        $root = MODX_MANAGER_PATH . 'media/style/default/';
+        foreach (array('*.tpl', 'chunks/*/*.tpl', 'snippets/*/*.php') as $pattern) {
+            foreach ((array)glob($root . $pattern) as $file) {
+                $name = substr($file, strlen($root));
+                if (!isset($files[$name])) {
+                    $files[$name] = $file;
+                }
+            }
+        }
+    }
     ksort($files);
     return $files;
 }
@@ -98,6 +110,17 @@ function evoflat_deploy($modx)
     }
     $data = json_encode(array('mark' => $mark, 'files' => array_keys($files)), JSON_UNESCAPED_SLASHES);
     return @file_put_contents($target . EVOFLAT_STAMP, $data) === false ? 'write' : '';
+}
+
+/** Evolution 3.1 deletes this css when the settings are saved, then writes it again without the files added by the theme */
+function evoflat_css($modx)
+{
+    $name = 'css/styles.min.css';
+    $source = __DIR__ . '/theme/' . evoflat_line($modx) . '/' . $name;
+    $target = MODX_MANAGER_PATH . 'media/style/EvoFLAT/' . $name;
+    if (is_file($source) && is_dir(dirname($target)) && (!is_file($target) || filesize($target) !== filesize($source))) {
+        @copy($source, $target);
+    }
 }
 
 /**

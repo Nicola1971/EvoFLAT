@@ -203,13 +203,26 @@ $head = function (array $links, array $rules) use (&$vars, $importFont) {
 
 switch ($e->name) {
     case 'OnManagerTopPrerender':
+        // changes the class of the body. Evolution 1.4 prints it after this event, in Evolution 3 it is already in the view:
+        // there a script changes it as soon as the body exists, before it is painted
+        $bodyClass = function ($remove, $add) use (&$script) {
+            if (isset($GLOBALS['body_class'])) {
+                $GLOBALS['body_class'] = trim(preg_replace('/(?<!\S)(?:' . $remove . ')(?!\S)\s*/', '', $GLOBALS['body_class']) . ' ' . $add);
+                return;
+            }
+            $script .= '<script>
+new MutationObserver(function(list, observer) {
+  if (!document.body) return;
+  observer.disconnect();
+  document.body.className = document.body.className.split(/\s+/).filter(function(name) { return !/^(?:' . $remove . ')$/.test(name); }).join(" ") + " ' . $add . '";
+}).observe(document.documentElement, {childList: true});
+</script>';
+        };
         // starting mode of the variant: once for every browser, then the choice of the user stays
         $start = $get('flt_start_mode');
         if ($get('flt_auto_mode') !== '1' && preg_match('/^([1-4])-\d+$/', $start, $found) && (!isset($_COOKIE['flt_start_mode']) || $_COOKIE['flt_start_mode'] !== $start)) {
             $modes = array(1 => 'lightness', 2 => 'light', 3 => 'dark', 4 => 'darkness');
-            if (isset($GLOBALS['body_class'])) {
-                $GLOBALS['body_class'] = trim(preg_replace('/(^|\s)(lightness|light|dark|darkness)(?=\s|$)/', '', $GLOBALS['body_class'])) . ' ' . $modes[$found[1]];
-            }
+            $bodyClass('lightness|light|dark|darkness', $modes[$found[1]]);
             $script .= '<script>
 document.cookie = "MODX_themeMode=' . $found[1] . '";
 document.cookie = "flt_start_mode=' . $start . '; max-age=31536000";
@@ -218,9 +231,8 @@ try { localStorage.setItem("MODX_themeMode", ' . $found[1] . '); } catch (e) {}
         }
         // position of the menu. Empty: the one of the settings of Evolution. The class of the body is printed after this event
         $position = $get('flt_menu_position');
-        if (in_array($position, array('top', 'left', 'left-icons', 'left-wide'), true) && isset($GLOBALS['body_class'])) {
-            $GLOBALS['body_class'] = preg_replace('/\s*\bnavbar-left\S*/', '', $GLOBALS['body_class'])
-                . ($position === 'top' ? '' : ' navbar-left' . ($position === 'left-icons' ? ' navbar-left-icons' : ' navbar-left-icon-and-text')) . ($position === 'left-wide' ? ' navbar-left-wide' : '');
+        if (in_array($position, array('top', 'left', 'left-icons', 'left-wide'), true)) {
+            $bodyClass('navbar-left\S*', $position === 'top' ? '' : 'navbar-left' . ($position === 'left-icons' ? ' navbar-left-icons' : ' navbar-left-icon-and-text') . ($position === 'left-wide' ? ' navbar-left-wide' : ''));
         }
         if ($position === 'left-icons') {
             // no texts: the name of the item under the mouse
@@ -249,8 +261,13 @@ document.addEventListener("DOMContentLoaded", function() {
         // updated theme: the manager adds to the css the installation date of Evolution, not the one of the theme, and many
         // modules add nothing. When the files change every browser downloads them again, once
         $dir = MODX_MANAGER_PATH . 'media/style/EvoFLAT/';
-        $installed = '?v=' . (isset($GLOBALS['lastInstallTime']) ? $GLOBALS['lastInstallTime'] : '');
+        $installed = '?v=' . (isset($GLOBALS['lastInstallTime']) ? $GLOBALS['lastInstallTime'] : (defined('EVO_INSTALL_TIME') ? EVO_INSTALL_TIME : ''));
+        $release = '?v=' . $modx->getVersionData('version');
         $cached = array('style.css', 'style.css' . $installed, 'css/page.css' . $installed, 'css/color.switcher.css', 'js/modx.js' . $installed, 'js/color.switcher.js');
+        // Evolution 3: css of the pages and script of the manager have the version
+        if (is_file($dir . 'css/styles.min.css')) {
+            array_push($cached, 'css/styles.min.css' . $release, 'js/modx.js' . $release);
+        }
         foreach (array('style.css' => '', 'css/page.css' => 'css/', 'icons/tabler.css' => 'icons/', 'icons/bootstrap.css' => 'icons/') as $file => $folder) {
             preg_match_all('/(?:@import\s+|url\()["\']([\w\/.-]+\?v=[\w.]+)["\']/', (string)@file_get_contents($dir . $file), $found);
             foreach ($found[1] as $name) {

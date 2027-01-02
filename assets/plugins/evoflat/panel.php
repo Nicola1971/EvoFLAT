@@ -373,7 +373,10 @@ $texts['cancel'] = mb_strtoupper($_lang['cancel'], 'UTF-8');
 $data = array('version' => $version, 'token' => $_SESSION['flt_token'], 'variants' => $variants, 'colors' => $colors, 'text' => $texts, 'author' => (string)$modx->getLoginUserName());
 
 $theme = 'media/style/' . $modx->getConfig('manager_theme') . '/css/color.switcher.css';
-$output = '</td></tr></table></div>
+// the event is at the end of the tab of the file browser: in a table in Evolution 1.4, in two div in Evolution 3. They are
+// closed here, and what follows the event closes the tab of the theme
+$evo3 = version_compare((string)$modx->getVersionData('version'), '3.0', '>=');
+$output = ($evo3 ? '</div></div>' : '</td></tr></table></div>') . '
 <link rel="stylesheet" type="text/css" href="' . $url . 'fontselect/styles/fontselect-alternate.css">
 <link rel="stylesheet" type="text/css" href="media/style/common/spectrum/spectrum.css">
 <link rel="stylesheet" type="text/css" href="' . $theme . '">
@@ -383,7 +386,7 @@ $output = '</td></tr></table></div>
 if (!isset($defaults['widget-header-color'])) {
     $output .= '<p class="alert alert-danger" style="margin:1rem">' . $t('files_old') . '</p>';
 }
-$output .= '<div class="tab-pane" id="tab-pane-1">';
+$output .= ($evo3 ? '<div>' : '') . '<div class="tab-pane" id="tab-pane-1">';
 foreach ($tabs as $tab) {
     $output .= '<div class="tab-page"><h2 class="tab"><i class="fa ' . $tab[0] . '" aria-hidden="true"></i> ' . $tab[1] . '</h2><table class="themeSettings" border="0" cellpadding="3" cellspacing="0"><tbody>' . $tab[2] . '</tbody></table></div>';
 }
