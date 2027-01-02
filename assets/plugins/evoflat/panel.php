@@ -21,11 +21,7 @@ $esc = function ($value) {
 // texts of the panel: English, then the language of the manager if it has been translated
 $_flt = array();
 include $path . 'lang/en.php';
-$langs = array('italian' => 'it', 'german' => 'de', 'spanish' => 'es', 'francais' => 'fr', 'nederlands' => 'nl', 'russian' => 'ru', 'ukrainian' => 'uk');
-$lang = strtolower(preg_replace('/-utf8$/i', '', (string)$modx->getConfig('manager_language')));
-if (isset($langs[$lang]) && is_file($path . 'lang/' . $langs[$lang] . '.php')) {
-    include $path . 'lang/' . $langs[$lang] . '.php';
-}
+include $path . 'lang/' . evoflat_lang($modx) . '.php';
 $t = function ($key) use ($_flt) {
     return isset($_flt[$key]) ? $_flt[$key] : $key;
 };
@@ -209,11 +205,13 @@ $tabs[] = array('fa-bars', $t('tab_menu'),
     . $single($t('col_menu_text_hover'), 'flt_menu-text-hover-color')
     . $single($t('col_menu_hover'), 'flt_menu-hover-color', $t('col_menu_hover_help'))
     . $head($t('head_style'))
+    . $select($t('menu_position'), 'flt_menu_position', array('' => $t('menu_position_evo'), 'top' => $t('menu_position_top'), 'left' => $t('menu_position_left'), 'left-icons' => $t('menu_position_icons'), 'left-wide' => $t('menu_position_wide')), $t('menu_position_help'))
     . $select($t('menu_height'), 'flt_menu_height', array('' => $t('menu_comfortable'), 'compact' => $t('menu_compact')), $t('menu_height_help'))
     . $row($t('font_preview'), '', $preview('fltMenuPreview', false))
     . $range($t('menu_font_size'), 'flt_menu_font_size', 0.7, 2.8, 0.05, $number('main-menu-font-size', 0.9), 'rem', $t('menu_font_size_help'))
     . $select($t('menu_font_weight'), 'flt_menu_font_weight', $weights)
     . $select($t('menu_icons'), 'flt_menu_icons', array('' => $t('menu_text'), 'icons' => $t('menu_icons_text')), $t('menu_icons_help'))
+    . $select($t('menu_icon_size'), 'flt_menu_icon_size', array('' => $t('menu_icon_size_default'), '0.875' => '14 px', '1' => '16 px', '1.125' => '18 px', '1.25' => '20 px', '1.375' => '22 px', '1.5' => '24 px'), $t('menu_icon_size_help'))
     . $select($t('menu_borders'), 'flt_menu_borders', array('' => $t('borders_none'), 'visible' => $t('borders_visible')), $t('menu_borders_help'))
     . $select($t('theme_button'), 'flt_theme_button', array('' => $t('theme_button_tree'), 'menu' => $t('theme_button_menu')), $t('theme_button_help'))
     . $head($t('head_logo'))
@@ -226,7 +224,7 @@ $tabs[] = array('fa-bars', $t('tab_menu'),
 // [ Main area ]
 $tabs[] = array('fa-window-maximize', $t('tab_main'),
     $head($t('head_colors'))
-    . $pair($t('col_bg'), 'flt_main-bg-color', 'flt_dark-main-bg-color', $t('col_bg_help'))
+    . $pair($t('col_main_bg'), 'flt_main-bg-color', 'flt_dark-main-bg-color', $t('col_bg_help'))
     . $pair($t('col_panel'), 'flt_panel-bg-color', 'flt_dark-panel-bg-color', $t('col_panel_help'))
     . $pair($t('col_links'), 'flt_links-color', 'flt_dark-links-color')
     . $pair($t('col_hover'), 'flt_links-hover-color', 'flt_dark-links-hover-color')
@@ -336,6 +334,7 @@ foreach (array('included' => 'assets/plugins/evoflat/styles/', 'installed' => 'a
         foreach (array('name', 'author', 'description') as $key) {
             $variant[$key] = isset($data[$key]) && is_string($data[$key]) ? $data[$key] : '';
         }
+        $variant['mode'] = isset($data['mode']) && in_array((int)$data['mode'], array(1, 2, 3, 4), true) ? (int)$data['mode'] : 0;
         if ($variant['name'] === '') {
             $variant['name'] = basename($file, '.json');
         }
@@ -348,6 +347,7 @@ $tabs[] = array('fa-floppy-o', $t('tab_config'),
     '<tr><td colspan="2"><div id="fltMessage" class="alert" style="display:none"><span></span> <span class="flt-after"><input type="button" id="fltSave" value="' . $esc($_lang['save']) . '"> <input type="button" id="fltUndo" value="' . $esc($t('undo')) . '"></span></div></td></tr>'
     . $row($t('config_load'), '', '<select id="fltStyle" size="1" class="inputBox flt-select"><option value="">' . $t('variant_custom') . '</option>' . $options . '</select>
         <input type="hidden" name="flt_current_variant" id="flt_current_variant" value="' . $esc($flt('flt_current_variant')) . '">
+        <input type="hidden" name="flt_start_mode" id="flt_start_mode" value="' . $esc($flt('flt_start_mode')) . '">
         <span class="flt-variant-tools"><input type="button" id="fltUpdate" value="' . $esc($t('variant_update')) . '" title="' . $esc($t('variant_update_help')) . '"> <input type="button" id="fltGet" value="' . $esc($t('download')) . '"> <input type="button" id="fltDelete" value="' . $esc($_lang['delete']) . '"></span>
         <div id="fltCard"><div class="flt-mock"></div><div class="flt-mock"></div><div class="flt-card-text"><strong></strong><span></span><p></p></div></div>', $t('config_load_help'))
     . $row($t('keep'), '', '<label class="flt-inline"><input type="checkbox" id="fltKeepLogos" checked="checked"> ' . $t('keep_logos') . '</label><label class="flt-inline"><input type="checkbox" id="fltKeepStyles" checked="checked"> ' . $t('keep_styles') . '</label>', $t('keep_help'))
@@ -356,6 +356,7 @@ $tabs[] = array('fa-floppy-o', $t('tab_config'),
     . $row($t('variant_name'), '', '<input type="text" id="fltName" maxlength="60" class="flt-text">')
     . $row($t('variant_author'), '', '<input type="text" id="fltAuthor" maxlength="60" class="flt-text">')
     . $row($t('variant_description'), '', '<input type="text" id="fltDescription" maxlength="200" class="flt-text flt-wide">')
+    . $row($t('variant_mode'), '', '<select id="fltMode" size="1" class="inputBox flt-select"><option value="0">' . $t('variant_mode_none') . '</option><option value="1">' . $t('variant_mode_1') . '</option><option value="2">' . $t('variant_mode_2') . '</option><option value="3">' . $t('variant_mode_3') . '</option><option value="4">' . $t('variant_mode_4') . '</option></select>', $t('variant_mode_help'))
     . $row($t('variant_include'), '', '<label class="flt-inline"><input type="checkbox" id="fltWithStyles" checked="checked"> ' . $t('tab_custom') . '</label><label class="flt-inline"><input type="checkbox" id="fltWithLogos"> ' . $t('variant_logos') . '</label>', $t('variant_include_help'))
     . $row('', '', '<input type="button" id="fltAdd" value="' . $esc($t('variant_add')) . '"> <input type="button" id="fltExport" value="' . $esc($t('variant_file')) . '">', $t('export_help'))
 );
@@ -365,7 +366,7 @@ if (empty($_SESSION['flt_token'])) {
     $_SESSION['flt_token'] = bin2hex(random_bytes(16));
 }
 $texts = array();
-foreach (array('choose', 'decrease', 'increase', 'default_value', 'use_default_value', 'font_default', 'radius_follow', 'config_loaded', 'config_restored', 'config_wrong', 'config_styles', 'variant_saved', 'variant_exists', 'variant_no_name', 'variant_deleted', 'variant_delete', 'variant_no_write', 'variant_by', 'variant_custom', 'variant_modified', 'variant_updated', 'variant_updated_save', 'fonts_sans', 'fonts_tech', 'fonts_serif', 'fonts_mono') as $key) {
+foreach (array('choose', 'decrease', 'increase', 'default_value', 'use_default_value', 'font_default', 'radius_follow', 'config_loaded', 'config_restored', 'config_wrong', 'config_styles', 'variant_mode', 'variant_mode_1', 'variant_mode_2', 'variant_mode_3', 'variant_mode_4', 'variant_saved', 'variant_exists', 'variant_no_name', 'variant_deleted', 'variant_delete', 'variant_no_write', 'variant_by', 'variant_custom', 'variant_modified', 'variant_updated', 'variant_updated_save', 'fonts_sans', 'fonts_tech', 'fonts_serif', 'fonts_mono') as $key) {
     $texts[$key] = $t($key);
 }
 $texts['cancel'] = mb_strtoupper($_lang['cancel'], 'UTF-8');

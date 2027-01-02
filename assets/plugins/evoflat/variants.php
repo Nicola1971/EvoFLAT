@@ -52,7 +52,12 @@ foreach ($data['settings'] as $key => $value) {
         $settings[$key] = (string)$value;
     }
 }
-$variant = array('theme' => 'EvoFLAT', 'version' => $text('version', 20), 'name' => $name, 'author' => $text('author', 60), 'description' => $text('description', 200), 'settings' => (object)$settings);
+$variant = array('theme' => 'EvoFLAT', 'version' => $text('version', 20), 'name' => $name, 'author' => $text('author', 60), 'description' => $text('description', 200));
+// light or dark mode of the first opening
+if (isset($data['mode']) && in_array((int)$data['mode'], array(1, 2, 3, 4), true)) {
+    $variant['mode'] = (int)$data['mode'];
+}
+$variant['settings'] = (object)$settings;
 
 $ascii = function_exists('iconv') ? (string)@iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name) : $name;
 $file = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(preg_replace('/[\'`"^~]/', '', $ascii))), '-');

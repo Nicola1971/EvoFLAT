@@ -54,6 +54,14 @@ table.themeSettings { width: 98%; margin: 0 auto 0.5rem; }
 .flt-mock .m-menu { left: 0; top: 0; right: 0; height: 1rem; }
 .flt-mock .m-tree { left: 0; top: 1rem; bottom: 0; width: 3.5rem; }
 .flt-mock .m-main { left: 3.5rem; top: 1rem; right: 0; bottom: 0; }
+.flt-mock.is-left .m-menu { right: auto; bottom: 0; width: 1.2rem; height: auto; }
+.flt-mock.is-wide .m-menu { right: auto; bottom: 0; width: 2.7rem; height: auto; }
+.flt-mock:is(.is-left, .is-wide) :is(.m-tree, .m-main) { top: 0; }
+.flt-mock.is-left .m-tree { left: 1.2rem; width: 3rem; }
+.flt-mock.is-left .m-main { left: 4.2rem; }
+.flt-mock.is-wide .m-tree { left: 2.7rem; width: 2.9rem; overflow: hidden; }
+.flt-mock.is-wide .m-main { left: 5.6rem; overflow: hidden; }
+.flt-mock:is(.is-left, .is-wide) .m-page { overflow: hidden; }
 .flt-mock .m-page { position: absolute; left: 0.5rem; right: 0.5rem; top: 2.1rem; bottom: 0.5rem; }
 /* field of the corners: the range shows and changes it */
 .themeSettings input.flt-auto { position: absolute; width: 1px !important; height: 1px; padding: 0; margin: 0; border: 0; opacity: 0; pointer-events: none; }

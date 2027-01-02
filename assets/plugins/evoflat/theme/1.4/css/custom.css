@@ -143,21 +143,9 @@ table.actionButtons .searchtext { padding: 5px; height: 24px; width: 150px; }
 /* table-data */
 .table.data { width: 100%; max-width: 100%; margin-bottom: 0; border-bottom: 1px solid #eceeef }
 .darkness .table.data {border-bottom: 1px solid var(--default-grey); color: var(--darkness-txt)}
-.table.data th, .table.data thead td { padding: 0.75rem; text-transform: uppercase; white-space: nowrap; font-size: 0.675rem; color: #777; border-bottom: 2px solid #eceeef }
-.darkness .table.data th, .darkness .table.data thead td {border-bottom: 2px solid var(--default-grey); color: #fafafa}
 .table.data td { padding: 0.55rem 0.75rem; }
-.table.data td, .table.data th, .table.data thead td { vertical-align: top; border-top: 1px solid #eceeef }
-.darkness .table.data td, .darkness .table.data th, .darkness .table.data thead td { border-top: 1px solid var(--default-grey) }
 .table.data td:first-child, .table.data th:first-child, .table.data.table-sm td:first-child, .table.data.table-sm th:first-child { padding-left: 1.25rem }
 .table.data td:last-child, .table.data th:last-child, .table.data.table-sm td:last-child, .table.data.table-sm th:last-child { padding-right: 1.25rem }
-.table.data thead { background-color: #fff; }
-.darkness .table.data thead { background-color: var(--darkness-grey); }
-.table.data > tbody > tr { background-color: #f9f9f9; transition-duration: .5s }
-.darkness .table.data > tbody > tr { background-color: var(--darkness-grey); transition-duration: .5s }
-.table.data > tbody > tr:nth-child(2n) { background-color: #fff }
-.darkness .table.data > tbody > tr:nth-child(2n) { background-color:var(--medium-grey)}
-.table.data > tbody > tr:hover { cursor: default; background-color: rgba(93, 109, 202, 0.16); transition-duration: .05s }
-.table.data tr.unstyled:hover { background-color: inherit }
 .table.data .actions { white-space: nowrap }
 .table.data .actions a { color: #555 }
 .darkness .table.data .actions a { color: #eceeef }
@@ -186,12 +174,6 @@ table.actionButtons .searchtext { padding: 5px; height: 24px; width: 150px; }
 .table.data.table-sm td, .table.data.table-sm th { padding: .25rem .5rem; }
 .table.data.table-sm th, .table.data.table-sm thead td { font-size: 0.75rem; text-transform: none; }
 /* table-data-even */
-.table.data.table-even > tbody > tr:not(:hover) { background-color: #fff }
-.table.data.table-even > tbody > tr:nth-child(4n+1):not(:hover) { background-color: #f6f8f8 }
-.table.data.table-even > tbody > tr:nth-child(2n) { background-color: #fff }
-.darkness .table.data.table-even > tbody > tr:not(:hover) { background-color: var(--default-grey)}
-.darkness .table.data.table-even > tbody > tr:nth-child(4n+1):not(:hover) { background-color: var(--darkness-grey)}
-.darkness .table.data.table-even > tbody > tr:nth-child(2n) { background-color: var(--default-grey) }
 /* table-data-docs */
 .table.data .doc-item .fa { width: 1.2em; font-size: 0.9rem; text-align: center; margin-right: 0.25rem }
 .table.data .doc-item { text-decoration: none }
@@ -262,9 +244,6 @@ text-decoration: none; color: #646b7b; box-shadow: none; transition-duration: .5
 .widgets #welcome .wm_button a .fa { display: inline-block; }
 .widgets .card .wm_button a .fa { font-size: var(--welcome-icon-size); }
 .widgets #welcome .wm_button a .fa + span { display: block; padding: .5em 0; line-height: 1em; font-size: .7rem; word-wrap:normal; }
-.widgets #modxrecent_widget .table.data tbody tr:not(:hover) { background-color: #fff }
-.widgets #modxrecent_widget .table.data tbody tr:nth-child(4n+1):not(:hover) { background-color: #f6f8f8 }
-.widgets #modxrecent_widget .table.data tbody tr:nth-child(2n) { background-color: #fff }
 @media (min-width: 568px) {
 .widgets #welcome .wm_button { max-width: 25%; flex: 0 0 25%; }
 }
@@ -281,12 +260,6 @@ text-decoration: none; color: #646b7b; box-shadow: none; transition-duration: .5
 .darkness .widgets #welcome .wm_buttons { border-bottom-color: rgba(255, 255, 255, 0.05); }
 .darkness .widgets #about .wm_button a:hover, .darkness .widgets #welcome .wm_button a:hover { color: #fff; background-color: rgba(255, 255, 255, 0.05)}
 /* widgets*/
-.widgets #modxrecent_widget .table.data tbody tr:not(:hover) { background-color: #fff }
-.darkness .widgets #modxrecent_widget .table.data tbody tr:not(:hover) { background-color: var(--darkness-grey)}
-.widgets #modxrecent_widget .table.data tbody tr:nth-child(4n+1):not(:hover) { background-color: #f6f8f8 }
-.darkness .widgets #modxrecent_widget .table.data tbody tr:nth-child(4n+1):not(:hover) { background-color: var(--default-grey)}
-.widgets #modxrecent_widget .table.data tbody tr:nth-child(2n) { background-color: #fff }
-.darkness .widgets #modxrecent_widget .table.data tbody tr:nth-child(2n) { background-color: var(--darkness-grey) }
 
 @media (max-width: 1399px) {
 .widgets #welcome .wm_button { max-width: 16%; flex: 0 0 16%; }
@@ -324,23 +297,8 @@ text-decoration: none; color: #646b7b; box-shadow: none; transition-duration: .5
 /* datepicker icon clear */
 .clearDate { position: relative; margin: 0.5rem 0 0 -1.5rem; }
 /* [ GRID STYLE ] */
-.grid { width: 100%; background-color: #fff !important; border: 1px solid rgba(0, 0, 0, 0.1); border-collapse: collapse; }
-.darkness .grid { background-color: var(--default-grey) !important;}
-.grid thead, .grid tfoot { background-color: #e9e9e9 }
-.darkness .grid thead, .darkness .grid tfoot { background-color: var(--darkness-grey)}
-.grid th, .grid td { padding: 0.375rem !important; border: 1px solid #ddd }
-.darkness .grid th, .darkness .grid td { border: 1px solid var(--default-grey) }
-.gridHeader, .grid th { color: #333; font-weight: 500; white-space: nowrap; background-color: #e9e9e9; text-align: left; }
-.darkness .gridHeader, .darkness .grid th { color: #fafafa; background-color: var(--darkness-grey);}
-.grid > tbody > tr:nth-child(2n) > td { background-color: rgba(0, 0, 0, 0.03) }
-.darkness .grid > tbody > tr:nth-child(2n) > td { background-color: var(--darkness-grey)}
-.gridItem { background-color: #fff; padding: 3px; }
-.gridAltItem { background-color: #f7f7f7; padding: 3px; }
-.grid tbody tr:hover td { background: #e9edf3; }
-.darkness .grid tbody tr:hover td { background-color: rgba(93, 109, 202, 0.16); }
 .grid a { text-decoration: none; }
 .grid img { vertical-align: middle; padding-right: 4px; }
-.darkness td.gridItem { background-color: var(--darkness-grey)}
 /* SORTABLELIST */
 ul.sortableList { margin: 0; }
 ul.sortableList li { position: relative; z-index: 1; float: left; clear: both; max-width: 100%; width: 30rem; list-style: none; font-weight: bold; cursor: move; padding: 0.46153846em 1em; margin: .0625rem 0; border: 1px solid #ccc; line-height: 1.23076923; background-color: #fff; -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); box-shadow: none; transition: color .3s, box-shadow .3s, transform .3s, z-index .3s step-end; }
@@ -409,10 +367,11 @@ body.darkness {background-color: var(--default-grey) !important; color:var(--dar
 */
 /* extras */
 .catalog_item select[name=link] { width: auto !important; margin-left: 0.5rem }
-.darkness .box, .darkness .item_content, .darkness .info_extras, .darkness .item_content .info { background-color: var(--darkness-grey); border-color: var(--darkness-grey);}
+.darkness .box, .darkness .item_content { background-color: var(--darkness-grey); border-color: var(--darkness-grey);}
+/* parts inside the card: no colour of their own, the card shows through */
+.darkness .info_extras, .darkness .item_content .info { background-color: transparent; border-color: transparent; }
 .darkness .install_extras { background-color: var(--default-grey); border-color: var(--darkness-grey);}
-.darkness .item_list .catalog_item.liststyle:nth-child(odd) .item_content { background-color: var(--default-grey); border-color: var(--darkness-grey);}
-.darkness .item_list .catalog_item.liststyle .install_extras { background-color: var(--default-grey) !important; border-color: var(--darkness-grey);}
+.darkness .item_list .catalog_item.liststyle .install_extras { background-color: transparent !important; }
 .darkness .item_content h3, .darkness .catalog_item.liststyle .item_content h3:before {color:#fafafa;}
 .darkness .cart_list input { background-color: var(--default-grey); border-color: var(--darkness-grey); color:#fafafa;}
 /* ManagerManager */
@@ -512,13 +471,6 @@ form#docfinder div.tab-page { height: auto !important }
 .multitv .list li.element { border-radius: .25rem; border: 1px solid rgba(0, 0, 0, .125); background: #fefefe !important; margin-bottom: 10px !important; }
 .darkness .multitv .list li.element a.copy, .darkness .multitv .list li.element a.remove { width: 25px !important; text-align: center; background: transparent !important; top: -10px !important; }
 .darkness .multitv .list li.element { border-radius: .25rem; border: 1px solid rgba(0, 0, 0, .125); background: var(--default-grey) !important; margin-bottom: 10px !important; }
-.darkness table.dataTable { background-color: #1a1c21 !important; }
-.darkness table.dataTable, .darkness table.dataTable th, .darkness table.dataTable tr, .darkness table.dataTable td{ border-color: #48505c!important; }
-.darkness table.dataTable th { background-color:var(--medium-grey)!important; }
-.darkness table.dataTable tr.odd { background-color: var(--darkness-grey)!important; }
-.darkness table.dataTable tr.even { background-color:var(--medium-grey)!important; } 
-.darkness table.dataTable tr.odd td{ background-color: var(--darkness-grey)!important; }
-.darkness table.dataTable tr.even td{ background-color:var(--medium-grey)!important; }
 .darkness .dataTables_paginate a {color: #fafafa;}
 .darkness #cboxOverlay { background-color:var(--medium-grey)!important; }
 /*mtv forms*/
@@ -575,57 +527,10 @@ color: #FFF!important;border-color: #337ab7;background: #337ab7;margin-left:2px;
 #actions .btn-group .plus { margin: -2.8em 0 0 0; }
 #actions .btn-group .btn-success { box-shadow: none;}
 .darkness a.btn:hover {color:#FFF; text-decoration:none;} 
-/*spin animation*/
-.card-header .fa-cog:hover {
-	color: #337ab7;
-}
-.card-header .fa-cog:hover,
-table.displayparams .btn:hover i.fa.fa-refresh {
-  -webkit-animation: spin-2 3s infinite linear;
-  -moz-animation: spin-2 3s infinite linear;
-  -o-animation: spin-2 3s infinite linear;
-  animation: spin-2 3s infinite linear;
-}
-@-moz-keyframes spin-2 {
-  0% {
-    -moz-transform: rotate(0deg);
-  }
-  100% {
-    -moz-transform: rotate(359deg);
-  }
-}
-@-webkit-keyframes spin-2 {
-  0% {
-    -webkit-transform: rotate(0deg);
-  }
-  100% {
-    -webkit-transform: rotate(359deg);
-  }
-}
-@-o-keyframes spin-2 {
-  0% {
-    -o-transform: rotate(0deg);
-  }
-  100% {
-    -o-transform: rotate(359deg);
-  }
-}
-@-ms-keyframes spin-2 {
-  0% {
-    -ms-transform: rotate(0deg);
-  }
-  100% {
-    -ms-transform: rotate(359deg);
-  }
-}
-@keyframes spin-2 {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(359deg);
-  }
-}
+/* configuration of the widgets: it turns in the main color of the theme */
+.card-header .fa-cog:hover { color: var(--evo-accent-text); }
+.card-header .fa-cog:hover, table.displayparams .btn:hover i.fa.fa-refresh { animation: spin-2 3s infinite linear; }
+@keyframes spin-2 { to { transform: rotate(360deg) } }
 
 /* messages with their close button */
 .alert:not(.evo-popup) { position: relative; }

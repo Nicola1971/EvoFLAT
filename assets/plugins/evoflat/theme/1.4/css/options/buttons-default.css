@@ -1,5 +1,5 @@
 /* option: small joined buttons, only Save is colored, as in the default themes of Evolution */
-@import "buttons-simple.css?v=2.0.0";
+@import "buttons-simple.css?v=2.0.0b5";
 html body #actions .btn-group .btn, html body #actions .btn-group .form-control { font-size: .6772rem; height: 2.4em; line-height: 1.4; }
 html body #actions .btn-group .plus { margin-top: -2.4em; }
 html body #actions .btn-group > .btn, html body #actions#actions#actions .btn-group > a[id^=Button].btn.btn-secondary { margin-left: -1px !important; border-radius: 0; }
@@ -7,5 +7,5 @@ html body #actions .btn-group > .btn:last-child, html body #actions#actions#acti
 html body #actions .btn-group > .btn-group #Button1 { border-radius: var(--radius) 0 0 var(--radius); }
 html body #actions .btn-group .plus { border-radius: 0; }
 html body.darkness #actions { background-color: var(--default-grey); }
-html body.darkness #actions .btn-group a[id^=Button].btn.btn-secondary:not(:hover) { color: #ccc !important; background: var(--darkness-grey) !important; border-color: #414449; }
+html body.darkness #actions#actions#actions .btn-group .btn.btn-secondary:not(:hover) { color: #ccc !important; background: var(--darkness-grey) !important; border-color: #414449; }
 html body.darkness #actions .btn-group .btn-success:not(:hover) { background-color: #428743; border-color: #479048; }

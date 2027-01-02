@@ -23,15 +23,8 @@ a.hometblink:hover { text-decoration: underline; color: Gray; }*/
 /*#mainActionPages { background: #f5f5f5; }*/
 /* -------------------------[ New sortable table class ]--- */
 .sortabletable { width: 100%; border-collapse: collapse; }
-.sortabletable thead tr { color: #333; font-weight: 500; white-space: nowrap; background-color: #d2d2d2; text-align: left; }
-.sortabletable tr { background: #fff; }
-.darkness .sortabletable tr { background: var(--default-grey); }
-.sortabletable tr.even { background: #f7f7f7; }
-.sortabletable tbody tr:hover { background: #e9f0f3; }
-.darkness .sortabletable tbody tr:hover { background: var(--default-grey); }
-.sortabletable td, .sortabletable th { padding: 5px !important; border: 1px solid #ccc; }
-.sortabletable th { text-align: left; cursor: pointer; color: #333; }
-.darkness .sortabletable th { text-align: left; cursor: pointer; background-color: var(--darkness-grey); color: #fafafa; }
+.sortabletable td, .sortabletable th { padding: 0.5rem 0.75rem; }
+.sortabletable th { cursor: pointer; }
 .sortabletable th a { text-decoration: none; color: #333; }
 .darkness .sortabletable th a { text-decoration: none; color: #FFF; }
 .sortabletable th:active { background: #ccc; padding: 3px 4px 1px 6px; }

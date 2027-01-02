@@ -38,6 +38,7 @@
     "flt_dark-widget-bg-color": "#212328",
     "flt_loginbox_opacity": "0.75",
     "flt_menu_icons": "icons",
+    "flt_menu_icon_size": "1.25",
     "flt_icon_set": "tabler",
     "flt_theme_button": "menu",
     "flt_nav_logo": "smallwhite",

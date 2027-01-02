@@ -17,6 +17,7 @@
     "flt_buttons_style": "simple",
     "flt_icon_set": "tabler",
     "flt_menu_icons": "icons",
+    "flt_menu_icon_size": "1.25",
     "flt_theme_button": "menu",
     "flt_radius": "0.4"
   }

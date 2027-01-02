@@ -236,7 +236,9 @@ jQuery(document).ready(function ($) {
             function c(name) { return colorOf(settings, 'flt_' + (dark ? 'dark-' : '') + name); }
             var box = $(this).empty(), menu = $('<div class="m-menu"></div>').css('background-color', c('main-menu-color')), tree = $('<div class="m-tree"></div>').css('background-color', c('tree-bg-color')),
                 main = $('<div class="m-main"></div>').css('background-color', c('main-bg-color')), page = $('<div class="m-page"></div>').css('background-color', dark ? 'rgba(0,0,0,.2)' : '#fff').appendTo(main), i;
-            for (i = 0; i < 4; i++) bar(menu, colorOf(settings, 'flt_menu-text-color'), 0.6 + i * 1.6, 0.38, 1.1);
+            var position = settings.flt_menu_position || $('input[name=manager_menu_position]:checked').val() || 'top', side = position !== 'top';
+            box.toggleClass('is-left', position === 'left' || position === 'left-icons').toggleClass('is-wide', position === 'left-wide');
+            for (i = 0; i < 4; i++) bar(menu, colorOf(settings, 'flt_menu-text-color'), side ? 0.35 : 0.6 + i * 1.6, side ? 0.6 + i * 0.9 : 0.38, position === 'left' || position === 'left-icons' ? 0.5 : 1.1 + (side ? [0.9, 0.5, 0.7, 0.4][i] : 0));
             for (i = 0; i < 5; i++) bar(tree, c('item-tree-color'), i === 0 || i === 3 ? 0.5 : 0.9, 0.6 + i * 0.8, [2.2, 1.6, 2, 2.4, 1.5][i]);
             bar(main, c('title-icon-color'), 0.5, 0.55, 0.5);
             bar(main, dark ? '#ddd' : '#555', 1.25, 0.55, 2.6);
@@ -261,12 +263,14 @@ jQuery(document).ready(function ($) {
         documentDirty = true;
     }
     // undo goes back to the settings before the first variant tried, or to the last manual changes
-    var before = null, beforeBase = null, loaded = '';
+    var before = null, beforeBase = null, beforeMode = '', loaded = '';
     function apply(variant) {
         var now = readAll(), keep = {}, kept = false;
-        if (!before || JSON.stringify(now) !== loaded) { before = now; beforeBase = base; }
+        if (!before || JSON.stringify(now) !== loaded) { before = now; beforeBase = base; beforeMode = $('#flt_start_mode').val(); }
         var again = base === variant;
         setBase(variant);
+        // the time makes it a new choice, also for a variant already used in this browser
+        $('#flt_start_mode').val(variant.mode > 0 ? variant.mode + '-' + Math.round(Date.now() / 1000) : '');
         $.each(before, function (name, value) {
             // the logo of the site is kept, the one that came with the variant in use is not
             if (isLogo(name) && $('#fltKeepLogos').prop('checked') && !(ownLogo(beforeBase) && name === 'flt_nav_logo') && !(name === 'flt_nav_logo' && (value === '' || value === 'default') && isSet(variant.settings[name]))) keep[name] = value;
@@ -287,14 +291,16 @@ jQuery(document).ready(function ($) {
             $('#fltName').val(variant.name);
             $('#fltAuthor').val(variant.author);
             $('#fltDescription').val(variant.description);
+            $('#fltMode').val(variant.mode || 0);
         }
-        message(variant.name + text.config_loaded + (kept ? ' ' + text.config_styles : ''), 'warning', true);
+        message(variant.name + text.config_loaded + (variant.mode > 0 ? ' ' + text.variant_mode + ': ' + text['variant_mode_' + variant.mode].toLowerCase() + '.' : '') + (kept ? ' ' + text.config_styles : ''), 'warning', true);
         findVariant();
     }
     $('#fltStyle').on('change', function () { if (current()) apply(current()); else card(); });
     $('#fltUndo').on('click', function () {
         set(before, null);
         setBase(beforeBase);
+        $('#flt_start_mode').val(beforeMode);
         before = null;
         findVariant();
         message(text.config_restored, 'success');
@@ -303,7 +309,10 @@ jQuery(document).ready(function ($) {
 
     // one file = one variant, the same for the download, the import and assets/evoflat/
     function pack(variant) {
-        return {theme: 'EvoFLAT', version: fltPanel.version, name: variant.name, author: variant.author || '', description: variant.description || '', settings: variant.settings};
+        var data = {theme: 'EvoFLAT', version: fltPanel.version, name: variant.name, author: variant.author || '', description: variant.description || ''};
+        if (variant.mode > 0) data.mode = variant.mode;
+        data.settings = variant.settings;
+        return data;
     }
     function download(variant) {
         var link = document.createElement('a');
@@ -358,7 +367,7 @@ jQuery(document).ready(function ($) {
                 message(text.config_wrong, 'danger');
                 return;
             }
-            var variant = {file: '', settings: data.settings};
+            var variant = {file: '', mode: parseInt(data.mode, 10) || 0, settings: data.settings};
             ['name', 'author', 'description'].forEach(function (key) { variant[key] = typeof data[key] === 'string' ? data[key] : ''; });
             variant.name = variant.name || fileName;
             store(variant, apply, function (error) {
@@ -372,7 +381,7 @@ jQuery(document).ready(function ($) {
     });
     // variant with the settings shown in the tabs, also the ones not saved yet
     function create() {
-        var variant = {file: '', name: $.trim($('#fltName').val()), author: $.trim($('#fltAuthor').val()), description: $.trim($('#fltDescription').val()), settings: readAll()};
+        var variant = {file: '', name: $.trim($('#fltName').val()), author: $.trim($('#fltAuthor').val()), description: $.trim($('#fltDescription').val()), mode: parseInt($('#fltMode').val(), 10), settings: readAll()};
         if (variant.name === '') {
             message(text.variant_no_name, 'danger');
             $('#fltName').focus();
@@ -395,7 +404,7 @@ jQuery(document).ready(function ($) {
         $.each(Object.keys(settings), function (i, name) {
             if (isLogo(name) && !logos || isStyle(name) && !styles) delete settings[name];
         });
-        store({name: base.name, author: base.author, description: base.description, settings: settings}, function (saved) {
+        store({name: base.name, author: base.author, description: base.description, mode: parseInt($('#fltMode').val(), 10), settings: settings}, function (saved) {
             setBase(saved);
             findVariant();
             message(text.variant_updated.replace('%s', saved.name) + (documentDirty ? ' ' + text.variant_updated_save : ''), 'success', documentDirty);
@@ -425,6 +434,7 @@ jQuery(document).ready(function ($) {
         $('#fltName').val(base.name);
         $('#fltAuthor').val(base.author);
         $('#fltDescription').val(base.description);
+        $('#fltMode').val(base.mode || 0);
     }
     // the fields of the variant form are not settings: enter must not send the page
     $('#fltName, #fltAuthor, #fltDescription').on('keydown', function (e) { if (e.which === 13) e.preventDefault(); }).on('change input', function (e) { e.stopPropagation(); });

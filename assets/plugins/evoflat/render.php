@@ -177,6 +177,7 @@ $script = '';
 $options = array(
     'flt_buttons_style' => array('' => 'css/options/buttons-soft.css', 'simple' => 'css/options/buttons-simple.css', 'default' => 'css/options/buttons-default.css'),
     'flt_tabs_style'    => array('' => 'css/options/tabs-arrow.css', 'block' => 'css/options/tabs-block.css', 'line' => 'css/options/tabs-line.css', 'soft' => 'css/options/tabs-soft.css', 'bordered' => 'css/options/tabs-bordered.css'),
+    'flt_menu_position' => array('left-wide' => 'css/options/menu-left-wide.css'),
     'flt_menu_icons'    => array('icons' => 'css/options/menu-icons.css'),
     'flt_title_icon'    => array('' => 'css/options/title-soft.css', 'filled' => 'css/options/title-filled.css', 'soft' => 'css/options/title-soft.css', 'plain' => 'css/options/title-plain.css', 'grey' => 'css/options/title-grey.css'),
     'flt_icon_set'      => array('tabler' => 'icons/tabler.css', 'bootstrap' => 'icons/bootstrap.css'),
@@ -202,6 +203,49 @@ $head = function (array $links, array $rules) use (&$vars, $importFont) {
 
 switch ($e->name) {
     case 'OnManagerTopPrerender':
+        // starting mode of the variant: once for every browser, then the choice of the user stays
+        $start = $get('flt_start_mode');
+        if ($get('flt_auto_mode') !== '1' && preg_match('/^([1-4])-\d+$/', $start, $found) && (!isset($_COOKIE['flt_start_mode']) || $_COOKIE['flt_start_mode'] !== $start)) {
+            $modes = array(1 => 'lightness', 2 => 'light', 3 => 'dark', 4 => 'darkness');
+            if (isset($GLOBALS['body_class'])) {
+                $GLOBALS['body_class'] = trim(preg_replace('/(^|\s)(lightness|light|dark|darkness)(?=\s|$)/', '', $GLOBALS['body_class'])) . ' ' . $modes[$found[1]];
+            }
+            $script .= '<script>
+document.cookie = "MODX_themeMode=' . $found[1] . '";
+document.cookie = "flt_start_mode=' . $start . '; max-age=31536000";
+try { localStorage.setItem("MODX_themeMode", ' . $found[1] . '); } catch (e) {}
+</script>';
+        }
+        // position of the menu. Empty: the one of the settings of Evolution. The class of the body is printed after this event
+        $position = $get('flt_menu_position');
+        if (in_array($position, array('top', 'left', 'left-icons', 'left-wide'), true) && isset($GLOBALS['body_class'])) {
+            $GLOBALS['body_class'] = preg_replace('/\s*\bnavbar-left\S*/', '', $GLOBALS['body_class'])
+                . ($position === 'top' ? '' : ' navbar-left' . ($position === 'left-icons' ? ' navbar-left-icons' : ' navbar-left-icon-and-text')) . ($position === 'left-wide' ? ' navbar-left-wide' : '');
+        }
+        if ($position === 'left-icons') {
+            // no texts: the name of the item under the mouse
+            $script .= '<script>
+document.addEventListener("DOMContentLoaded", function() {
+  [].forEach.call(document.querySelectorAll("#mainMenu #nav > li > a"), function(a) { if (!a.title) a.title = a.textContent.trim(); });
+});
+</script>';
+        }
+        if ($position === 'left-wide') {
+            // the tree is next to the menu, not under it: its width starts from the right side of the menu
+            $script .= '<script>
+(function() {
+  function shifted(name) {
+    var original = modx.resizer[name];
+    modx.resizer[name] = function(e) {
+      e = e || window.event;
+      var menu = document.getElementById("mainMenu"), wide = menu && window.innerWidth >= 1200 ? menu.offsetWidth : 0;
+      return original.call(this, wide ? {clientX: Math.max(0, e.clientX - wide), clientY: e.clientY, button: e.button, buttons: e.buttons, target: e.target} : e);
+    };
+  }
+  if (window.modx && modx.resizer) { shifted("onMouseMove"); shifted("onMouseUp"); }
+})();
+</script>';
+        }
         // updated theme: the manager adds to the css the installation date of Evolution, not the one of the theme, and many
         // modules add nothing. When the files change every browser downloads them again, once
         $dir = MODX_MANAGER_PATH . 'media/style/EvoFLAT/';
@@ -316,6 +360,8 @@ document.addEventListener("load", function(e) {
         $custom_light = $image('flt_custom_logo_light');
         if ($logo === 'hide') {
             $rules[] = $top . ', ' . $side . ' { display:none!important; }';
+            // menu on the left: the icon takes the place of the logo
+            $rules[] = '@media (min-width: 768px) { body.navbar-left #mainMenu #nav #site > a > i { display:block; margin:0; } }';
             $margin = '0';
         } elseif ($logo === 'blacktext' || $logo === 'whitetext') {
             $width = 8;
@@ -323,6 +369,9 @@ document.addEventListener("load", function(e) {
             $rules[] = $top . ' { background:url("' . $file . '") 0 50% no-repeat; background-size:8rem; }';
             // light grey menu: always the dark text
             $rules[] = 'body.lightness #mainMenu #nav #site::before { background:url("' . $misc . 'login-logo.png") 0 50% no-repeat; background-size:8rem; }';
+            // menu on the left: only the symbol, with the text of the same color
+            $rules[] = $side . ' { background-image:url("' . $misc . ($logo === 'blacktext' ? 'logo-navbar-left.png' : 'logo-navbar-left-white.png') . '")!important; }';
+            $rules[] = 'body.navbar-left.lightness #mainMenu #nav #site a::before { background-image:url("' . $misc . 'logo-navbar-left.png")!important; }';
         } elseif ($logo === 'smallblack' || $logo === 'smallwhite') {
             $file = $misc . ($logo === 'smallblack' ? 'logo-navbar-left.png' : 'logo-navbar-left-white.png');
             $rules[] = $square($file);
@@ -344,8 +393,15 @@ document.addEventListener("load", function(e) {
         if ($margin !== '') {
             $rules[] = '@media (min-width: 1200px) { body:not(.navbar-left) #mainMenu #nav #site a { margin-left:' . $margin . '; } }';
         }
+        // icons of the menu, all of the same size. Empty: the sizes of EvoFLAT
+        if (is_numeric($get('flt_menu_icon_size'))) {
+            $icon = ':is(.fa, .fas, .far, .fab)';
+            $rules[] = '#mainMenu#mainMenu#mainMenu#mainMenu .nav > li > a ' . $icon . ', #mainMenu#mainMenu#mainMenu#mainMenu #searchform label ' . $icon . ' { font-size:' . max(0.75, min(1.75, (float)$get('flt_menu_icon_size'))) . 'rem; }';
+        }
         if ($get('flt_menu_borders') !== 'visible') {
             $rules[] = '#mainMenu .nav > li > a, #mainMenu .nav .label_searchid { border-right-color:transparent; }';
+        } else {
+            $rules[] = '@media (min-width: 768px) { .navbar-left #mainMenu .nav > li > a, .navbar-left #mainMenu .nav .label_searchid { border-right:none; } .navbar-left #mainMenu #nav > li { border-bottom:1px solid rgba(0,0,0,.08); } }';
         }
         // global tabs: tab of the dashboard. auto: the bar is there only when other tabs are open
         if (in_array($get('flt_home_tab'), array('hide', 'bar', 'auto'), true)) {
@@ -456,14 +512,6 @@ document.addEventListener("DOMContentLoaded", function() {
         break;
 
     case 'OnManagerMainFrameHeaderHTMLBlock':
-        // own background of the widgets: the tables let it through, their rows keep a light shade
-        foreach (array('flt_widget-bg-color' => 'body:not(.darkness)', 'flt_dark-widget-bg-color' => 'body.darkness') as $key => $body) {
-            if ($css($key) !== '') {
-                $table = $body . ' .widgets .card .table.data ';
-                $rules[] = $table . 'thead, ' . $table . 'tbody > tr:not(:hover) { background-color:transparent!important; }';
-                $rules[] = $table . 'tbody > tr:nth-child(4n+1):not(:hover) { background-color:rgba(128, 128, 128, .07)!important; }';
-            }
-        }
         // colors of the welcome buttons
         $icon = '.widgets .card .wm_buttons .wm_button a';
         $color($icon . ' .fa', $css('flt_welcome-icons-color'));

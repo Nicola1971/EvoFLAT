@@ -198,33 +198,29 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 .navbar-left #mainMenu #searchform .mask { display: none; width: 15.75rem; height: 2.6rem; }
 .navbar-left #searchresult { top: 0; }
 /* theme modes */
-.navbar-left.lightness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.15); box-shadow: 0 2px 0 1px rgba(0, 0, 0, 0.15); }
-.navbar-left.lightness #mainMenu .nav > li { /*border-bottom-color: rgba(0,0,0,0.05);*/ }
 .navbar-left.light .treeframebody { background-color: #f3f3f3; }
-.navbar-left.darkness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); background-color: var(--darkness-main-menu-color, #17191e); }
-.navbar-left.darkness #mainMenu .nav > li > a, .navbar-left.darkness #mainMenu .nav .label_searchid { color: #dcd9e3; }
-.navbar-left.darkness #mainMenu { -webkit-box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); box-shadow: 0 2px 0 1px rgba(255, 255, 255, 0.07); background-color: var(--darkness-main-menu-color, #17191e); }
-.navbar-left.light #mainMenu #nav #site a::before, .navbar-left.darkness #mainMenu #nav #site a::before, .navbar-left.darkness #mainMenu #nav #site a::before { background-image: url("../images/misc/logo-navbar-left-white.png"); }
+.navbar-left.light #mainMenu #nav #site a::before, .navbar-left.dark #mainMenu #nav #site a::before, .navbar-left.darkness #mainMenu #nav #site a::before { background-image: url("../images/misc/logo-navbar-left-white.png"); }
 
 .navbar-left.lightness #mainMenu #settings { border-top: 1px solid rgba(0, 0, 0, 0.1); }
 }
+/* with the text under the icons. Without it (navbar-left-icons) the menu keeps the width of the small screens */
 @media (min-width: 1200px) {
-.navbar-left #tree { padding-left: 5rem; }
-.navbar-left.sidebar-closed #main { left: 5rem !important; }
-.navbar-left #mainMenu, .navbar-left #mainMenu #nav.nav > #bars, .navbar-left #mainMenu #settings.nav > #account, .navbar-left #mainMenu #settings.nav > #system { width: 5rem; }
+.navbar-left:where(:not(.navbar-left-icons)) #tree { padding-left: 5rem; }
+.navbar-left:where(:not(.navbar-left-icons)).sidebar-closed #main { left: 5rem !important; }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu, .navbar-left:where(:not(.navbar-left-icons)) #mainMenu #nav.nav > #bars, .navbar-left:where(:not(.navbar-left-icons)) #mainMenu #settings.nav > #account, .navbar-left:where(:not(.navbar-left-icons)) #mainMenu #settings.nav > #system { width: 5rem; }
 .navbar-left #mainMenu #nav #site::before { display: none; }
 .navbar-left #mainMenu #nav #site a { margin-left: 0; }
-.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
-.navbar-left #mainMenu #searchform :is(.fa, .fas, .far, .fab),
-.navbar-left #mainMenu #preview :is(.fa, .fas, .far, .fab),
-.navbar-left #mainMenu #nav > li > :is(.fa, .fas, .far, .fab),
-.navbar-left #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
-.navbar-left #mainMenu #system > a > :is(.fa, .fas, .far, .fab) { font-size: 1.125rem; }
-.navbar-left #mainMenu .menu-item-text, .navbar-left #mainMenu .username { display: block; font-size: 0.6875rem; line-height: 1em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 0.3125rem .5rem; }
-.navbar-left #mainMenu #nav #site a .menu-item-text { padding-top: .5rem; padding-bottom: 0; }
-.navbar-left #mainMenu #settings.nav > #system { bottom: 5rem; }
-.navbar-left #mainMenu .nav > li > ul, .navbar-left #mainMenu #settings.nav > li > ul { left: 5rem; }
-.navbar-left #mainMenu .nav > li > .sub-menu { margin-left: 5rem; }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #searchform :is(.fa, .fas, .far, .fab),
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #preview :is(.fa, .fas, .far, .fab),
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #nav > li > :is(.fa, .fas, .far, .fab),
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #nav > li > a > :is(.fa, .fas, .far, .fab),
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #system > a > :is(.fa, .fas, .far, .fab) { font-size: 1.125rem; }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu .menu-item-text, .navbar-left:where(:not(.navbar-left-icons)) #mainMenu .username { display: block; font-size: var(--menu-side-font-size); line-height: 1.2em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 0.3125rem max(0.25rem, calc((var(--menu-height) - 2rem) * 0.625)); }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #nav #site a .menu-item-text { padding-top: .5rem; padding-bottom: 0; }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #settings.nav > #system { bottom: 5rem; }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu .nav > li > ul, .navbar-left:where(:not(.navbar-left-icons)) #mainMenu #settings.nav > li > ul { left: 5rem; }
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu .nav > li > .sub-menu { margin-left: 5rem; }
 }
 
 /* dark dropdowns: dark (tree and menus) and darkness (whole manager) */
@@ -242,6 +238,7 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 :is(.dark, .darkness) #searchresult .ajaxSearchResults a:hover { background-color: var(--default-grey); }
 .darkness #mainMenu { background-color: var(--darkness-main-menu-color, var(--main-menu-color)); }
 /* menu on the left: search, preview and theme mode one under the other */
+@media (min-width: 768px) {
 .navbar-left #mainMenu #settings > li#searchform, .navbar-left #mainMenu #settings > li#preview, .navbar-left #mainMenu #settings > li#theme_mode, .navbar-left #mainMenu #settings > li#langswitch { float: none; clear: both; width: 100%; }
 .navbar-left #mainMenu #settings > li#preview > a, .navbar-left #mainMenu #settings > li#theme_mode > a, .navbar-left #mainMenu #settings > li#langswitch > a { display: block; float: none; width: 100%; text-align: center; }
 .navbar-left #mainMenu #settings > li#searchform label { display: block; width: 100%; text-align: center; }
@@ -249,8 +246,40 @@ body:not(.navbar-left) .lightness #mainMenu #nav #site a::before { background-im
 .navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode) :is(.fa, .fas, .far, .fab) { margin-left: 0; margin-right: 0; }
 .navbar-left #mainMenu #nav > li { float: none; width: 100%; }
 .navbar-left #mainMenu #nav > li > a { display: block; float: none; width: 100%; }
-.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > a, .navbar-left #mainMenu #settings > li#searchform label { height: 2.5rem; line-height: 2.5rem; padding: 0; }
-.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > :is(a, form) :is(.fa, .fas, .far, .fab) { line-height: 2.5rem; }
+.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > a, .navbar-left #mainMenu #settings > li#searchform label { height: calc(var(--menu-height) * 0.9); line-height: calc(var(--menu-height) * 0.9); padding: 0; }
+.navbar-left #mainMenu #settings > li:is(#searchform, #preview, #theme_mode, #langswitch) > :is(a, form) :is(.fa, .fas, .far, .fab) { line-height: calc(var(--menu-height) * 0.9); }
+/* the search field opens over the tree */
+.navbar-left #mainMenu #searchform input:focus { background-color: var(--main-menu-color); color: var(--menu-text-color); border-color: rgba(255, 255, 255, .5); padding-left: 3rem; width: 20rem; max-width: 20rem; box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, .25); }
+.navbar-left.darkness #mainMenu #searchform input:focus { background-color: var(--darkness-main-menu-color, var(--main-menu-color)); }
+.navbar-left.lightness #mainMenu #searchform input:focus { background-color: #fff; color: #464646; border-color: rgba(0, 0, 0, .25); }
+}
+.navbar-left { --menu-side-font-size: max(0.6875rem, calc(var(--main-menu-font-size) * 0.764)); }
+@media (min-width: 768px) {
+.navbar-left #mainMenu { box-shadow: 0.125rem 0 0.25rem rgba(0, 0, 0, .15); }
+.navbar-left:is(.dark, .darkness) #mainMenu { box-shadow: 0.125rem 0 0.25rem rgba(0, 0, 0, .3); }
+.navbar-left #mainMenu #nav > li:not(#bars, #site) > a > :is(.fa, .fas, .far, .fab) { display: block; width: auto; margin: 0; text-align: center; }
+/* items added by plugins: the text has no tag of its own */
+.navbar-left #mainMenu #nav > li:not(#bars) > a:not(:has(.menu-item-text)) { font-size: 0; line-height: 1.2em; white-space: normal; overflow-wrap: anywhere; }
+}
+@media (min-width: 1200px) {
+.navbar-left:where(:not(.navbar-left-icons)) #mainMenu #nav > li:not(#bars) > a:not(:has(.menu-item-text)) { font-size: var(--menu-side-font-size); padding: 0 0.3125rem max(0.25rem, calc((var(--menu-height) - 2rem) * 0.625)); }
+}
+/* the items follow the height chosen for the menu. Low windows: closer items, or the first ones reach the ones at the bottom */
+.navbar-left #mainMenu { --side-height: var(--menu-height); }
+@media (min-width: 768px) {
+.navbar-left #mainMenu > .container { --menu-height: var(--side-height); }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+.navbar-left:where(:not(.navbar-left-icons, .navbar-left-wide)) #mainMenu { --side-height: calc(var(--menu-height) * 0.77); }
+}
+@media (min-width: 768px) and (max-height: 640px) {
+.navbar-left.navbar-left-icons #mainMenu { --side-height: calc(var(--menu-height) * 0.77); }
+}
+
+/* only the icons: bigger than on the small screens */
+@media (min-width: 1200px) {
+.navbar-left.navbar-left-icons #mainMenu .nav > li:not(#account) > a > :is(.fa, .fas, .far, .fab), .navbar-left.navbar-left-icons #mainMenu #searchform label :is(.fa, .fas, .far, .fab) { font-size: 1.125rem; }
+}
 
 #mainMenu { font-weight: var(--menu-font-weight); }
 /* version of Evolution: it is not a link, no hover (bootstrap has a white one) */

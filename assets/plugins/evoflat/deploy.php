@@ -100,14 +100,24 @@ function evoflat_deploy($modx)
     return @file_put_contents($target . EVOFLAT_STAMP, $data) === false ? 'write' : '';
 }
 
+/**
+ * Language of the panel: it, de... or en. The page of the system settings puts the settings of the site in $modx->config,
+ * so the language chosen by the user is read from the session
+ */
+function evoflat_lang($modx)
+{
+    $codes = array('italian' => 'it', 'german' => 'de', 'spanish' => 'es', 'francais' => 'fr', 'nederlands' => 'nl', 'russian' => 'ru', 'ukrainian' => 'uk');
+    $lang = empty($_SESSION['mgrUsrConfigSet']['manager_language']) ? $modx->getConfig('manager_language') : $_SESSION['mgrUsrConfigSet']['manager_language'];
+    $lang = strtolower(preg_replace('/-utf8$/i', '', (string)$lang));
+    return isset($codes[$lang]) && is_file(__DIR__ . '/lang/' . $codes[$lang] . '.php') ? $codes[$lang] : 'en';
+}
+
 /** Message for the system settings when the theme could not be copied */
 function evoflat_message($modx, $error)
 {
     $_flt = array();
     include __DIR__ . '/lang/en.php';
-    if (strpos(strtolower((string)$modx->getConfig('manager_language')), 'it') === 0) {
-        include __DIR__ . '/lang/it.php';
-    }
+    include __DIR__ . '/lang/' . evoflat_lang($modx) . '.php';
     $line = evoflat_line($modx);
     $text = $error === 'version'
         ? sprintf($_flt['deploy_version'], htmlspecialchars((string)$modx->getVersionData('version'), ENT_QUOTES, 'UTF-8'))

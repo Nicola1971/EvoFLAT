@@ -208,7 +208,7 @@ html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected {border-t
 .darkness ul.mmTagList li {color:var(--selected-tabs-color);!important;}
 
 
-.darkness input.form-control.form-control-sm, .darkness .sortableList li  { background-color: var(--default-grey); color: #eee;border-color: #1a1d22;}
+.darkness input.form-control.form-control-sm, .darkness .sortableList li  { background-color: var(--default-grey); color: #eee; border-color: #48505c; }
 .darkness .sortableList li:hover {border-color: #FFF;} 
 .darkness .tab-page {
 	color: #d0d1d3;

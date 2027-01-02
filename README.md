@@ -35,6 +35,7 @@ System Settings > **EvoFLAT Theme**:
 - **Dashboard**: widgets (title and content background, corners, title size, weight, case, line), icons of the welcome buttons, dashboard tab
 - **Login**: page color or background image, login box color, text, opacity and corners, logo and its size
 - **CSS**: custom styles of the manager and of the login page, saved in the database
+- **Menu position**: top, left (icons and text, icons only, or wide with icons and text on the same row)
 - **Variants**: complete looks in one click, see below
 
 Every color shows its default: leave it empty to use it. Light and dark modes have their own colors.
@@ -44,6 +45,7 @@ Every color shows its default: leave it empty to use it. Light and dark modes ha
 A variant is a small json file with all the settings of the panel. EvoFLAT (default), EvoFLAT classic (the look of the 1.x versions), Modern and Compact are included, with the looks of the default themes of Evolution: **Evo default (1.4, 3.1)** and **Evo default (3.5)**.
 
 - **Create**: set the panel as you like, write a name (author and description are optional) and add it to your variants or download the file
+- **Starting mode**: a variant can open the manager in light or dark mode the first time. Then everyone can change it
 - **Update**: after a change the list shows *Name (customized)*. **Update** saves the changes in your variant, choosing its name again goes back to the saved one
 - **Share**: the file works in any site with EvoFLAT. Logos are left out unless you include them
 - **Install**: import the file in the Variants tab, or copy it to `assets/evoflat/`: it appears in the list
