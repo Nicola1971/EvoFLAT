@@ -28,7 +28,9 @@ function evoflat_line($modx)
 function evoflat_files($line)
 {
     $files = array();
-    foreach (array('common', $line) as $folder) {
+    // a file is in one of the two folders only. An update does not delete the ones that have been moved to common: if there are
+    // two, the one in the folder of the version is an old copy
+    foreach (array($line, 'common') as $folder) {
         $root = __DIR__ . '/theme/' . $folder;
         if (!is_dir($root)) {
             continue;
