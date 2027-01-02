@@ -1,8 +1,0 @@
-/* option: line under the selected tab */
-html body div.dynamic-tab-pane-control .tab-row .tab::after, html body div.dynamic-tab-pane-control .tab-row .tab.hover::after, html body div.dynamic-tab-pane-control .tab-row .tab.selected::after, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover::after { display: none; }
-html body div.dynamic-tab-pane-control .tab-row .tab.selected, html body div.dynamic-tab-pane-control .tab-row .tab.selected.hover { background-color: transparent; color: var(--selected-tabs-color); border-radius: 0; box-shadow: inset 0 -3px 0 var(--selected-tabs-color); }
-html body div.dynamic-tab-pane-control .tab-row .tab.selected span { color: var(--selected-tabs-color); }
-html body div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(128, 128, 128, 0.1); }
-html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover { background-color: transparent; color: #fff; box-shadow: inset 0 -3px 0 var(--darkness-selected-tabs-color); }
-html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected span { color: #fff; }
-html body.darkness div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(255, 255, 255, 0.06); color: #fff; }

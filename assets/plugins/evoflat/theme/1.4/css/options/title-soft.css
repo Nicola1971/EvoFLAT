@@ -1,3 +1,0 @@
-/* option: soft square */
-h1 :is(.fa, .fas, .far, .fab):not(.help) { border-color: transparent; border-radius: calc(var(--radius) * 1.5); background-color: color-mix(in srgb, var(--title-icon-color, var(--main-color)) 14%, transparent); }
-.darkness h1 :is(.fa, .fas, .far, .fab):not(.help) { border-color: transparent; background-color: color-mix(in srgb, var(--darkness-title-icon-color) 14%, transparent); }

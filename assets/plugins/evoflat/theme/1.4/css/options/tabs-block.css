@@ -1,6 +1,0 @@
-/* option: colored tab without the arrow */
-html body div.dynamic-tab-pane-control .tab-row .tab::after, html body div.dynamic-tab-pane-control .tab-row .tab.hover::after, html body div.dynamic-tab-pane-control .tab-row .tab.selected::after, html body.darkness div.dynamic-tab-pane-control .tab-row .tab.selected.hover::after { display: none; }
-html body div.dynamic-tab-pane-control .tab-row .tab { margin: 0.266rem 0.15rem 0 0; }
-html body div.dynamic-tab-pane-control .tab-row .tab.selected, html body div.dynamic-tab-pane-control .tab-row .tab.selected.hover { border-radius: calc(var(--radius) * 1.5) calc(var(--radius) * 1.5) 0 0; }
-html body div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(128, 128, 128, 0.1); border-radius: calc(var(--radius) * 1.5) calc(var(--radius) * 1.5) 0 0; }
-html body.darkness div.dynamic-tab-pane-control .tab-row .tab.hover:not(.selected) { background-color: rgba(255, 255, 255, 0.06); color: #fff; }

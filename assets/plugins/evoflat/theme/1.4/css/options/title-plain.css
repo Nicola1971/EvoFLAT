@@ -1,2 +1,0 @@
-/* option: no border */
-h1 :is(.fa, .fas, .far, .fab):not(.help), .darkness h1 :is(.fa, .fas, .far, .fab):not(.help) { width: auto; height: auto; padding: 0; margin-right: 0.4em; border: none; border-radius: 0; font-size: 1.15em; line-height: inherit; vertical-align: baseline; }
